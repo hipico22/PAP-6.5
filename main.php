@@ -1,0 +1,148 @@
+<!-- Validação da sessão -->
+<?php include ('valida.php'); ?>
+
+<html>
+<head>
+  <?php
+  include 'head.php';
+  ?>
+</head>
+
+<body onload="active()">
+
+  <img class="backg" src="img/back.jpg">
+
+  <!--<a href="main.php"><img class="logo" src="img/new-logo.png" width="300px" height="150px"></a>-->
+
+  <div class="container">
+
+    <div class="left">
+      <?php
+      include ('left.php');
+      ?>
+    </div>
+
+    <script>
+    function openNav() {
+      document.getElementById("myNav").style.width = "100%";
+    }
+
+    function closeNav() {
+      document.getElementById("myNav").style.width = "0%";
+    }
+    </script>
+
+    <main>
+      <?php
+      include ('left_mob.php');
+    
+      include ('conexao.php');
+
+      $sql = "SELECT * FROM post where Estado = 1 ORDER BY Dia DESC";
+
+      $resultado = mysqli_query($ligaBD,$sql);
+      if (!$resultado){
+        echo "<br> Erro: Acesso negado da consulta da tabela";
+      }
+      //Nº de registos devolvidos na ação sobre a tabela
+      $num_linhas = mysqli_num_rows($resultado);
+      // Verifica se existem registos
+      if ($num_linhas == 0){
+        echo "Não existem Posts para visualizar<br>";
+      }
+      // Faz pergunta sobre a tabela
+      $existe = mysqli_query($ligaBD,$sql);
+      //Nยบ de registos que resultam do SQL
+      $num_registo = mysqli_num_rows($existe);
+      if ($num_registo == 1){ // se existe user
+        $registos = mysqli_fetch_array($existe);
+        //$perfil = $registos['ID'];
+      }
+
+      echo'<div class="row">';
+
+      echo'<div id="myOverlay" class="overlay">
+      <span class="closebtn" onclick="closeSearch()" title="Close Overlay">x</span>
+      <div class="overlay-content">
+      <form action="search.php">
+      <input type="text" placeholder="Search.." name="search">
+      <button type="submit"><i class="fa fa-search"></i></button>
+      </form>
+      </div>
+      </div>';
+
+      //Escrita dos registos devolvidos pela ação sobre a tabela
+      for ($i=0;$i<$num_linhas;$i++){
+        $dados = mysqli_fetch_array($resultado);		//leitura de um registo devolvido
+
+        if (!$dados){
+          echo "<br> Erro: Leitura dos registos devolvidos pela ação sobre a BD";
+        }
+
+        $id_post = $dados['Id_Post'];
+        $id_user = $dados['Id_Utilizador'];
+        $titulo = $dados['Titulo'];
+        $descricao = $dados['Descricao'];
+        $imagem = $dados['Imagem'];
+        $data = $dados['Dia'];
+        $estado = $dados['Estado'];
+
+        $sql1 = "SELECT Nome, Imagem, User From utilizador Where Id_Utilizador = $id_user ";
+
+        $resultado1 = mysqli_query($ligaBD,$sql1);
+        if (!$resultado){
+          echo "<br> Erro: Acesso negado da consulta da tabela";
+        }
+        //Nº de registos devolvidos na ação sobre a tabela
+        $num_linhas1 = mysqli_num_rows($resultado1);
+        // Verifica se existem registos
+        if ($num_linhas1 == 0){
+          echo "Não existem Posts para visualizar<br>";
+        }
+        // Faz pergunta sobre a tabela
+        $existe1 = mysqli_query($ligaBD,$sql1);
+        //Nยบ de registos que resultam do SQL
+        $num_registo1 = mysqli_num_rows($existe1);
+        if ($num_registo1 == 1){ // se existe user
+          $registos1 = mysqli_fetch_array($existe1);
+          //$perfil = $registos['ID'];
+        }
+
+        $dados1 = mysqli_fetch_array($resultado1);
+
+        $user_img = $dados1['Imagem'];
+        $user_name = $dados1['Nome'];
+        $user = $dados1['User'];
+
+
+        //Publicação
+        echo '<div class="post">';
+        echo '<a href="perfil.php?p='.$id_user.'&user='.$user.'"><img src="img/utilizadores/'.$user_img.'" class="iconm" ></a>';
+        echo '<h3>@'.$user.'<h3>';
+        echo '<h4>'.$titulo.'</h4>';
+        echo '<a target="_blank" href="img/posts/'.$imagem.'">';
+        echo '<img src="img/posts/'.$imagem.'" alt="Imagem" class="responsive">';
+        echo '</a>';
+        echo '<br><p>'.$descricao.'</p>';
+        echo 'Data: '.$data;
+        echo '</div>';
+
+      }
+      echo'</div>';
+      ?>
+
+    </main>
+
+    <div class="right">
+
+      <?php include ('right.php'); ?>
+
+    </div>
+
+
+    <script src="js/Home.js"></script>
+    <script src="js/search_bar.js"></script>
+
+  </body>
+
+  </html>

@@ -1,0 +1,99 @@
+<!-- Validação da sessão -->
+<?php include ('valida.php'); ?>
+
+<html>
+<?php
+include 'head.php';
+?>
+</head>
+
+<body onload="active()">
+
+  <img class="backg" src="img/back.jpg">
+
+
+  <!--<a href="main.php"><img class="logo" src="img/new-logo.png" width="300px" height="150px"></a>-->
+
+  <div class="container">
+
+    <div id="myOverlay" class="overlay">
+      <span class="closebtn" onclick="closeSearch()" title="Close Overlay">x</span>
+      <div class="overlay-content">
+        <form action="search.php">
+          <input type="text" placeholder="Search.." name="search">
+          <button type="submit"><i class="fa fa-search"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="left">
+      <?php
+      include ('left.php');
+      ?>
+    </div>
+
+    <main>
+      <div class="backg"></div>
+
+      <?php
+      include ('conexao.php');
+      //Se clicar no botão publicar
+      if (isset($_POST['publicar'])) {
+        // Recebe o nome da imagem
+        $imagem = $_FILES['imagem']['name'];
+        // recebe a descrição
+        $descricao = mysqli_real_escape_string($ligaBD, $_POST['descricao']);
+
+        // pasta para a imagem
+        $target = "img/posts/".basename($imagem);
+
+        $titulo = $_POST['titulo'];
+
+        $ID = $_SESSION['Id_Utilizador'];
+
+        $sql = "INSERT INTO post (Id_Utilizador, Titulo, Descricao, Imagem, Dia, Estado ) VALUES ('$ID','$titulo','$descricao','$imagem',NOW(),1)";
+
+
+        // executa a query
+        mysqli_query($ligaBD, $sql);
+
+        if (move_uploaded_file($_FILES['imagem']['tmp_name'], $target)) {
+          $msg = "Imagem carregada com sucesso!";
+
+          header("Location: main.php");
+        }else{
+          $msg = "Erro ao Inserir Imagem";
+
+        }
+      }
+      //$result = mysqli_query($ligaBD, "SELECT * FROM post");
+
+      ?>
+
+      <div class="post">
+        <form method="POST" action="postar.php" enctype="multipart/form-data">
+          <h1>Título</h1>
+          <input type="text" id="titulo" name="titulo">
+          <h1>Fotografia</h1>
+          <input type="file" accept=".jpg,.jpeg,.png" id="fotografia" name="imagem" class="form-control"
+          onchange="validateFileType()" placeholder="Fotografia">
+          <h1>Descrição</h1>
+          <textarea cols="40" rows="5" id="descricao" name="descricao"></textarea>
+          <br><br>
+          <input type="submit" value="Publicar" class="publicar" name="publicar">
+        </form>
+      </div>
+
+    </main>
+
+    <div class="right">
+
+      <?php include ('right.php'); ?>
+
+    </div>
+    <script src="js/script.js"></script>
+    <script src="js/Postar.js"></script>
+    <script src="js/search_bar.js"></script>
+  </body>
+
+  </html>
