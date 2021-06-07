@@ -12,6 +12,6 @@ if (!$escolhaBD){
   echo "<br>Erro: Ao escolher a BD";
   exit;
 }
-//Teste de GitHub
+//Teste de GitHub 
 mysqli_set_charset($ligaBD,"utf8");
 ?>
