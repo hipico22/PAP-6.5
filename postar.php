@@ -2,9 +2,11 @@
 <?php include ('valida.php'); ?>
 
 <html>
+<head>
 <?php
 include 'head.php';
 ?>
+<link rel="stylesheet" href="css/postar.css"/>
 </head>
 
 <body onload="active()">
@@ -46,7 +48,7 @@ include 'head.php';
       <?php
       include ('left_mob.php');
     ?>
-    
+
       <div class="backg"></div>
 
       <?php
@@ -85,7 +87,7 @@ include 'head.php';
       ?>
 
       <div class="post">
-        <form method="POST" action="postar.php" enctype="multipart/form-data">
+        <form method="POST" id="form5" action="postar.php" enctype="multipart/form-data">
           <h1>Título</h1>
           <input type="text" id="titulo" name="titulo">
           <h1>Fotografia</h1>
