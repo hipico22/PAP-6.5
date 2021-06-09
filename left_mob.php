@@ -1,7 +1,7 @@
 
 <div id="myNav" class="overlay1">
   <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-  <div class="overlay-content">
+  <div class="overlay-content2">
     <a href="main.php" class="Home"><li>Home</li></a>
     <a class="openBtn" onclick="openSearch()"><li>Procurar</li></a>
     <a href="postar.php" ><li>Postar</li></a>

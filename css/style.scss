@@ -1,8 +1,8 @@
 .responsive{
   border: 1px solid rgb(3, 104, 12); /* borda cinzenta */
   border-radius: 4px;  /* borda redonda */
-  padding: 5px; 
-  width: 200px; 
+  padding: 5px;
+  width: 200px;
   position: relative;
 }
 
@@ -26,8 +26,8 @@ box-shadow: 0 0 2px 1px rgba(0, 26, 34, 0.658);
 .plantimg{
   border: 1px solid rgb(3, 104, 12); /* borda cinzenta */
   border-radius: 4px;  /* borda redonda */
-  padding: 5px; 
-  width: 80px; 
+  padding: 5px;
+  width: 80px;
   position: relative;
 }
 
@@ -213,34 +213,24 @@ main p{
   position: relative;
 }
 
-.search-bar {
-  height: 60px;
-  background-color: $bg-color;
-  z-index: 3;
-  position: relative;
-  input {
-   height: 100%;
-   width: 100%;
-   display: block;
-   background-color: transparent;
-   border: none;
-   padding: 0 54px;
-   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3e%3cpath d='M508.9 478.7L360 330a201.6 201.6 0 0045.2-127.3C405.3 90.9 314.4 0 202.7 0S0 91 0 202.7s91 202.6 202.7 202.6c48.2 0 92.4-17 127.3-45.2L478.7 509c4.2 4.1 11 4.1 15 0l15.2-15.1c4.1-4.2 4.1-11 0-15zm-306.2-116c-88.3 0-160-71.8-160-160s71.7-160 160-160 160 71.7 160 160-71.8 160-160 160z' data-original='%23000000' class='active-path' data-old_color='%23000000' fill='%235C5D71'/%3e%3c/svg%3e");
-   background-repeat: no-repeat;
-   background-size: 16px;
-   background-position: 25px 50%;
-   color: #fff;
-   font-family: $body-font;
-   font-weight: 600;
-   &::placeholder {
-    color: #5c5d71;
-   }
-  }
+ .tabela_plantas, td{
+  border-collapse: collapse;
+  border: 2px solid green;
+  text-align: left;
+  width: 100%;
  }
- .tabela_plantas, th, td{
-   border-collapse: collapse;
+ td{
+   padding: 8px;
+   font-size:85%;
+ }
+ tr:hover {
+   background-color: #B3CF9C;
+ }
+ th{
+  border-collapse: collapse;
   border: 3px solid green;
   text-align: center;
+  padding: 8px;
  }
  .publicar{
   background-color: #4CAF50;
@@ -370,11 +360,11 @@ main::-webkit-scrollbar-thumb {
   text-align: center;
   margin-left: 5%;
  }
- 
+
  .user + .user {
   margin-top: 18px;
  }
- 
+
  .user-img {
   border-radius: 50%;
   width: 45px;
@@ -383,7 +373,7 @@ main::-webkit-scrollbar-thumb {
   object-fit: cover;
   object-position: center;
  }
- 
+
  .username {
   font-size: 15px;
   font-family: $title-font;
@@ -403,7 +393,7 @@ main::-webkit-scrollbar-thumb {
   text-align: center;
   border: 2px solid rgb(56, 184, 44);
   background-color: green;
-  
+
 }
 
 .user-status {
@@ -419,7 +409,7 @@ main::-webkit-scrollbar-thumb {
    background-color: #dd1c20;
   }
  }
- 
+
 
 //  .account-button:not(.right-side-button) + .account-button:before {
 //   position: absolute;

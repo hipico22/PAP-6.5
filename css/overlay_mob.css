@@ -11,7 +11,7 @@
     transition: 0.5s;
   }
 
-  .overlay-content {
+  .overlay-content2 {
     position: relative;
     top: 25%;
     width: 100%;
@@ -56,5 +56,9 @@
   @media (max-width: 800px){
     .menubt{
       display: block;
+    }
+    .tabela_plantas{
+      width: 100%;
+      height: 100%;
     }
   }

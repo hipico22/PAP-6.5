@@ -33,14 +33,28 @@
       ?>
     </div>
 
+    <script>
+    function openNav() {
+      document.getElementById("myNav").style.width = "100%";
+    }
+
+    function closeNav() {
+      document.getElementById("myNav").style.width = "0%";
+    }
+    </script>
+
     <main>
+      <?php
+      include ('left_mob.php');
+    ?>
+    
       <div class="backg"></div>
 
       <div class="post">
 
 
 
-
+<div style="overflow-x:auto;">
         <table class="tabela_plantas" id="dataTable" width="100%" cellspacing="5">
           <thead>
             <tr>
@@ -111,6 +125,7 @@
           }
           ?>
         </table>
+      </div>
         <!-- /.container-fluid -->
 
       </main>
