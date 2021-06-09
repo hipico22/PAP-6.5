@@ -92,7 +92,7 @@
         $('#butsave').on('click', function() {
           $("#butsave").attr("disabled", "disabled");
           var msg = $('#msg').val(); //recebe o valor da mensagem
-          window.alert(msg);
+          //window.alert(msg);
           if(msg!=""){
             $.ajax({
               url: "enviar_mensagem.php",
