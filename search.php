@@ -9,7 +9,7 @@
   ?>
 </head>
 
-<body onload="active()">
+<body>
 
   <img class="backg" src="img/back.jpg">
 
@@ -123,7 +123,6 @@
     </div>
 
 
-    <script src="js/script.js"></script>
     <script src="js/search_bar.js"></script>
 
   </body>
