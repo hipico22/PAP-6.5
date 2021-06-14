@@ -3,7 +3,16 @@
 }
 #descricao{
   border-radius: 10px;
+  max-width: 300px;
+  max-height: 100px;
 }
 #form5{
   align-items: center; /*falta fazer isto */
+}
+@media (max-width: 800px){
+
+  #descricao{
+    max-width: 250px;
+    max-height: 100px;
+  }
 }

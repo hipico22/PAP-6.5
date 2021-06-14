@@ -40,10 +40,11 @@
       include ('conexao.php');
 
       $pesquisa = $_GET['search'];
+      $user = $_SESSION['User'];
 
-
-      $sql = "SELECT * FROM utilizador Where Estado = 1 And Nome Like '$pesquisa%' Or Estado = 1 And User Like '$pesquisa%' ORDER BY Nome ASC";
-
+      $sql = "SELECT * FROM utilizador Where User <> '$user' AND Estado = 1 AND Nome Like '$pesquisa%' Or User <> '$user' AND Estado = 1 AND User Like '$pesquisa%' ORDER BY Nome ASC";
+      //echo $sql;
+      //die();
 
       $resultado = mysqli_query($ligaBD,$sql);
       if (!$resultado){
