@@ -54,7 +54,7 @@
 
         <script>
         //////////////////////////////////////
-        //parte para dar refresh
+        //parte para dar refresh na caixa
 
         setInterval(refreshMessages, 1000);
         function refreshMessages() {

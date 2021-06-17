@@ -37,7 +37,7 @@
       <?php
       include ('left_mob.php');
     ?>
-    
+
       <div class="backg"></div>
 
       <?php
@@ -687,6 +687,7 @@
 
     </div>
   </div>
+  
   <script src="js/Perfil.js"></script>
   <script src="js/search_bar.js"></script>
 

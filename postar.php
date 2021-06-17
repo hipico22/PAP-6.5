@@ -107,7 +107,7 @@ include 'head.php';
       <?php include ('right.php'); ?>
 
     </div>
-    <script src="js/script.js"></script>
+    </div>
     <script src="js/Postar.js"></script>
     <script src="js/search_bar.js"></script>
   </body>

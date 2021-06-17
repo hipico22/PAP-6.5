@@ -94,6 +94,11 @@ body::-webkit-scrollbar-thumb {
   grid-template-columns: auto 1fr auto;
  }
 
+@media (max-width: 800px){
+  .container{
+    grid-template-columns: none;
+  }
+}
 .platable {
   border-collapse: collapse;
 }
@@ -195,6 +200,7 @@ main {
   overflow-x: hidden;
   overflow-y: auto;
   position: relative;
+  width: 100%;
 }
 main .post{
   margin: 2%;
