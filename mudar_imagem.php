@@ -3,28 +3,9 @@
 
 <html>
 <head>
-
-  <!-- Icon do Site -->
-  <link href="img/icon1.ico" rel="icon">
-
-  <!-- Titulo da Página -->
-  <title>GreenBook</title>
-
-
-  <link rel="stylesheet" href="css/style.scss" />
-  <link rel="stylesheet" href="css/search_bar.css" />
-
-  <!-- Biblioteca do Icon de Busca -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-
-  <link
-  href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700&display=swap"
-  rel="stylesheet"
-  />
-
+  <?php
+  include 'head.php';
+  ?>
 </head>
 
 <body>
@@ -66,7 +47,7 @@
       <?php
       include ('left_mob.php');
     ?>
-    
+
       <div class="backg"></div>
 
       <?php
@@ -77,17 +58,25 @@
         $imagem = $_FILES['imagem']['name'];
 
         // pasta para a imagem
-        $target = "img/utilizadores/".basename($imagem);
+        $target = "css/".basename($imagem);
 
         $ID = $_SESSION['Id_Utilizador'];
 
-        $sql = "UPDATE utilizador SET Imagem = '$imagem' Where Id_Utilizador = $ID";
-
-        // executa a query
-        mysqli_query($ligaBD, $sql);
+        $temp = explode(".", $imagem);
 
         if (move_uploaded_file($_FILES['imagem']['tmp_name'], $target)) {
           $msg = "Imagem carregada com sucesso!";
+
+          $valor = rand();
+          $newname = $temp[0].$valor.'.'.$temp[1];
+
+          rename("css/$imagem", "img/utilizadores/$newname"); //rename and move de file to de img file and give him a "unique" name
+
+          $sql = "UPDATE utilizador SET Imagem = '$newname' Where Id_Utilizador = $ID";
+
+          // executa a query
+          mysqli_query($ligaBD, $sql);
+
           header("Location: perfil.php");
         }else{
           $msg = "Erro ao Inserir Imagem";

@@ -46,11 +46,9 @@ if($num_linhas ==0){
 
 }else{
 	?>
-	<script>
-	alert("Username ou Email já se encontram registados na Rede!");
-	</script>
+
 	<?php
-	header("Location: registar.php?erro=User ou Email já existentes");
+	header("Location: registar.php?erro=5");
 }
 
 ?>

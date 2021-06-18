@@ -23,17 +23,17 @@
   <!-- https://codepen.io/lucasyem/pen/ZEEYKdj   Site do Form -->
   <!-- https://codepen.io/kathykato/pen/gOOjgmP -->
   <!-- https://codepen.io/milanraring/pen/QWwyLdp -->
-<div class="tudo">
+
 <?php
 if(isset($_GET['erro']))
 {
 if($_GET['erro']==4){
-  include 'alert.php';
+  include 'alert.php?erro==4';
 }
 }
  ?>
 
-  <div class="total">
+
     <div class="form_inicio">
       <form action="autentica_login.php" method="POST">
 
@@ -55,7 +55,7 @@ if($_GET['erro']==4){
       </div>
     </div>
 
-  </div>
-</div>
+
+
 </body>
 </html>

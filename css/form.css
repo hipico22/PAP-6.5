@@ -15,10 +15,9 @@ border: 3px solid black;
 
 .encima{
   z-index: 1 !important;
-  position: absolute;
+  position: relative !important;
   width: 100% !important;
-  border-radius: 25px;
-  top: -60px !important;
+  top: -338px !important;
   -webkit-animation: fadein 8s linear 1 normal forwards !important; /*animação para desaparecer */
 }
 
@@ -28,6 +27,7 @@ border: 3px solid black;
 }
 
 .total{
+  position: absolute;
   display: grid;
   padding: 25%;
 }

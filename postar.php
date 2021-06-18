@@ -61,26 +61,36 @@ include 'head.php';
         $descricao = mysqli_real_escape_string($ligaBD, $_POST['descricao']);
 
         // pasta para a imagem
-        $target = "img/posts/".basename($imagem);
+        $target = "css/".basename($imagem);
 
         $titulo = $_POST['titulo'];
 
         $ID = $_SESSION['Id_Utilizador'];
 
-        $sql = "INSERT INTO post (Id_Utilizador, Titulo, Descricao, Imagem, Dia, Estado ) VALUES ('$ID','$titulo','$descricao','$imagem',NOW(),1)";
+        $temp = explode(".", $imagem); //Divide o nome da imagem em dois, dividindo no ponto
 
-
+        //$newfilename = $inicio . '.' . end($temp);
         // executa a query
-        mysqli_query($ligaBD, $sql);
+
 
         if (move_uploaded_file($_FILES['imagem']['tmp_name'], $target)) {
           $msg = "Imagem carregada com sucesso!";
+
+          $valor = rand();
+          $newname = $temp[0].$valor.'.'.$temp[1];
+
+              rename("css/$imagem", "img/posts/$newname"); //rename and move de file to de img file and give him a "unique" name
+
+              $sql = "INSERT INTO post (Id_Utilizador, Titulo, Descricao, Imagem, Dia, Estado ) VALUES ('$ID','$titulo','$descricao','$newname',NOW(),1)";
+
+              mysqli_query($ligaBD, $sql);
 
           header("Location: main.php");
         }else{
           $msg = "Erro ao Inserir Imagem";
 
         }
+
       }
       //$result = mysqli_query($ligaBD, "SELECT * FROM post");
 
