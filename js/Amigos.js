@@ -1,3 +1,3 @@
 function active(){
-    document.querySelector('.Amigos').classList.toggle('pag-atual');
+  document.querySelector('.Amigos').classList.toggle('pag-atual');
 }

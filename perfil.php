@@ -687,7 +687,8 @@
 
     </div>
   </div>
-  
+
+  <script src="js/script.js"></script>
   <script src="js/Perfil.js"></script>
   <script src="js/search_bar.js"></script>
 

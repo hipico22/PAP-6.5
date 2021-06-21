@@ -35,7 +35,7 @@
     <main>
       <?php
       include ('left_mob.php');
-    
+
       include ('conexao.php');
 
       $sql = "SELECT * FROM post where Estado = 1 ORDER BY Dia DESC";
@@ -139,7 +139,7 @@
 
     </div>
 
-
+    <script src="js/script.js"></script>
     <script src="js/Home.js"></script>
     <script src="js/search_bar.js"></script>
 
