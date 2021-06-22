@@ -12,6 +12,9 @@ border-radius: 15px;
 text-align: center;
 border: 3px solid black;
 }
+.show_pass{
+  color: #555555;
+}
 
 .encima{
   z-index: 1 !important;

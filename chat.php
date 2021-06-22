@@ -55,9 +55,13 @@
         <script>
         //////////////////////////////////////
         //parte para dar refresh na caixa
+        function scroll(){
+          $("#message-box").scrollTop($("#message-box")[0].scrollHeight);
+        }
 
-        setInterval(refreshMessages, 1000);
+        setInterval(refreshMessages, 400);
         function refreshMessages() {
+
           $.ajax({
             url: 'caixa_mensagem.php',
             type: 'GET',
@@ -78,7 +82,7 @@
           ?>
         </div>
         <form id="fupForm" name="form1" method="post">
-          <input type="text" class="text-box" id="msg" name="msg" placeholder="Mensagem">
+          <input type="text" class="text-box" id="msg" name="msg" onkeyup="scroll()" placeholder="Mensagem">
           <input type="button" name="save" value="Enviar" class="btnsub2" id="butsave">
         </div>
       </form>
@@ -91,6 +95,7 @@
       $(document).ready(function() {
         $('#butsave').on('click', function() {
           $("#butsave").attr("disabled", "disabled");
+
           var msg = $('#msg').val(); //recebe o valor da mensagem
           //window.alert(msg);
           if(msg!=""){
@@ -108,11 +113,12 @@
                   $('#fupForm').find('input:text').val('');
                   $("#success").show();
                   $('#success').html('Data added successfully !');
+                  //var chat = $("#message-box");
+                  //chat.scrollTop($chat.height());
                 }
                 else if(dataResult.statusCode==201){
                   alert("Erro!");
                 }
-
               }
             });
           }

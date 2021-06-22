@@ -27,6 +27,8 @@ if ($nregistos==1){
 	header('Location: main.php');
 }else{
 	header('Location: index.php?erro=4');
+	session_start();
+	$_SESSION['erro'] = 4;
 	echo 'Erro ao registar utilizador!';
 }
 ?>
