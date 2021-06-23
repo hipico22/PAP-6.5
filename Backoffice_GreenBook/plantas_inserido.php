@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <?php
 	include('valida.php');
-?>	
+?>
 <html lang="pt-pt">
 
 <head>
@@ -35,7 +35,7 @@ include ('nav.php'); //NAV esquerdo
                     <!-- Page Heading -->
                     <h1 class="h3 mb-2 text-gray-800">Inserir Planta</h1>
                     <!--
-                    <p class="mb-4">Insira 
+                    <p class="mb-4">Insira
                             </p>
 -->
 <div id="content-wrapper">
@@ -51,10 +51,10 @@ include ('nav.php'); //NAV esquerdo
             $Imagem = $_POST['imagem'];
 			$Tipo = $_POST['tipo'];
             $Estado = $_POST['estado'];
-        
 
 
-		$sql = "SELECT Nome_pt FROM plantas WHERE Nome_pt = '$Nome'";	//Verifica se já existe um registo com o mesmo nome					
+
+		$sql = "SELECT Nome_pt FROM plantas WHERE Nome_pt = '$Nome'";	//Verifica se já existe um registo com o mesmo nome
 		$ligaBD->next_result();
 		$resultado = mysqli_query($ligaBD,$sql);
 		//guarda o nº de registos devolvidos
@@ -63,17 +63,18 @@ include ('nav.php'); //NAV esquerdo
 		//se forem devolvidos ZERO registos, então não existe registo igual na BD
 		if($num_linhas ==0){
 
-              $sql="INSERT INTO `plantas`(`Nome_pt`, `Nome_lt`, `Descricao`, `Cor_predominante`, `Imagem`, `Tipo`, `Estado`) 
+              $sql="INSERT INTO `plantas`(`Nome_pt`, `Nome_lt`, `Descricao`, `Cor_predominante`, `Imagem`, `Tipo`, `Estado`)
                         VALUES ('$Nome', '$Nome_LT', '$Descricao', '$Cor', '$Imagem', '$Tipo','$Estado')";
 
+
 			$faz_insere_registo = mysqli_query($ligaBD,$sql);
-			$ligaBD->next_result();	
+			$ligaBD->next_result();
 			if (!$faz_insere_registo){
 				echo "Erro a inserir registo!";
 			}
 			else{
 				echo "Planta inserido com sucesso";
-			}	
+			}
 		}
 		else{ //se existem registos com email e user inseridos no formulário
 			echo "A planta com o nome ".$Nome." já se encontra registada!<br>";
