@@ -36,7 +36,7 @@ box-shadow: 0 0 2px 1px rgba(0, 26, 34, 0.658);
   }
 
   .pag-atual{
-    color: white;
+    color: white !important;
     background-color: #7dc46c;
     border-radius: 15px;
     padding-left: 20%;
@@ -83,19 +83,19 @@ body::-webkit-scrollbar-thumb {
   background: #49b85c;
   border-radius: 10px;
 }
-.container {
+.container1 {
   background-color:  #15172800;
   display: grid;
-  max-width: 1600em;
-  height: 100vh;
+  max-width: 1600em !important;
+  height: 100vh !important;
   overflow: hidden;
-  margin: 0 auto;
+  margin: 0 auto !important;
   position: relative;
   grid-template-columns: auto 1fr auto;
  }
 
 @media (max-width: 800px){
-  .container{
+  .container1{
     grid-template-columns: none;
   }
 }
@@ -127,6 +127,7 @@ body::-webkit-scrollbar-thumb {
 .left nav ul{
   margin-left: 15%;
   margin-right: 15%;
+  margin-top: 5px !important;
   padding: 0px;
   text-align: center;
 }
@@ -190,26 +191,26 @@ display: block;
   display: inline;
 }
 main {
-  flex-grow: 1;
+  flex-grow: 1 !important;
   /* position: static; */
-  display: flex;
-  flex-direction: column;
-  background-color: #181d2f54;
-  color: black;
-  padding: 2%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  position: relative;
-  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  background-color: #181d2f54 !important;
+  color: black !important;
+  padding: 2% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  position: relative !important;
+  width: 100% !important;
 }
 main .post{
-  margin: 2%;
-  padding: 2%;
-  border: solid 3px green;
-  background-color: #CAF0C1;
-  border-radius: 10px;
-  position: relative;
-  word-wrap: break-word
+  margin: 2% !important;
+  padding: 2% !important;
+  border: solid 3px green !important;
+  background-color: #CAF0C1 !important;
+  border-radius: 10px !important;
+  position: relative !important;
+  word-wrap: break-word !important;
 }
 
 main h1{

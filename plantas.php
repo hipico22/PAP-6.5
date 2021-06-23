@@ -15,7 +15,7 @@
 
   <!--<a href="main.php"><img class="logo" src="img/new-logo.png" width="300px" height="150px"></a>-->
 
-  <div class="container">
+  <div class="container1">
 
     <div id="myOverlay" class="overlay">
       <span class="closebtn" onclick="closeSearch()" title="Close Overlay">x</span>
@@ -47,7 +47,7 @@
       <?php
       include ('left_mob.php');
     ?>
-    
+
       <div class="backg"></div>
 
       <div class="post">

@@ -16,7 +16,7 @@ include 'head.php';
 
   <!--<a href="main.php"><img class="logo" src="img/new-logo.png" width="300px" height="150px"></a>-->
 
-  <div class="container">
+  <div class="container1">
 
     <div id="myOverlay" class="overlay">
       <span class="closebtn" onclick="closeSearch()" title="Close Overlay">x</span>

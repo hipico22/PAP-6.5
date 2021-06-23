@@ -29,13 +29,13 @@
   if(isset($_GET['erro']))
   {
     if($_GET['erro']==5){
-      include 'alert.php';
+      include 'alert.php'; //Erro ao Registar
     }
   }
-?>
+  ?>
+  <div class="form_inicio">
+    <form action="autentica_registo.php" method="POST">
 
-  <form action="autentica_registo.php" method="POST">
-    <div class="form_inicio">
       <div class="form__group field">
         <input type="input" class="form__field" placeholder="Utilizador" name="utilizador" id='utilizador' required />
         <label for="name" class="form__label">Utilizador</label>
@@ -64,10 +64,11 @@
         <label for="name" class="form__label">País</label>
       </div>
       <div class="form__group field">
-        <button class="entrar" type="submit" value="Entrar">Registar</button>
+        <button class="entrar" type="submit" value="Entrar">Registar</button><br>
+        <div class="ja_conta">Já tem conta? <a href="index.php"> Entra. </a></div>
       </div>
-    </div>
-  </form>
+    </form>
+  </div>
 
   <script>
   function myFunction() {

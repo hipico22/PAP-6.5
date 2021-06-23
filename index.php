@@ -28,7 +28,7 @@
   if(isset($_GET['erro']))
   {
     if($_GET['erro']==4){
-      include 'alert.php';
+      include 'alert.php';  //Erro ao Logar
     }
   }
   ?>

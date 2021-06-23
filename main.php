@@ -1,11 +1,16 @@
 <!-- Validação da sessão -->
-<?php include ('valida.php'); ?>
+<?php include ('valida.php');
+if(!isset($_GET['pagina'])){
+  header('LOCATION:main.php?pagina=1');
+}
+?>
 
 <html>
 <head>
   <?php
   include 'head.php';
   ?>
+<link rel="stylesheet" href="css/paginacao.css"/>
 </head>
 
 <body onload="active()">
@@ -14,7 +19,7 @@
 
   <!--<a href="main.php"><img class="logo" src="img/new-logo.png" width="300px" height="150px"></a>-->
 
-  <div class="container">
+  <div class="container1">
 
     <div class="left">
       <?php
@@ -37,8 +42,9 @@
       include ('left_mob.php');
 
       include ('conexao.php');
-
-      $sql = "SELECT * FROM post where Estado = 1 ORDER BY Dia DESC";
+      $posts = 5;
+      $iniciar = ($_GET['pagina'] - 1) * $posts;
+      $sql = "SELECT * FROM post where Estado = 1 ORDER BY Dia DESC LIMIT $iniciar, $posts";
 
       $resultado = mysqli_query($ligaBD,$sql);
       if (!$resultado){
@@ -59,7 +65,6 @@
         //$perfil = $registos['ID'];
       }
 
-      echo'<div class="row">';
 
       echo'<div id="myOverlay" class="overlay">
       <span class="closebtn" onclick="closeSearch()" title="Close Overlay">x</span>
@@ -128,10 +133,13 @@
         echo '</div>';
 
       }
-      echo'</div>';
+
+      include 'paginacao.php';
       ?>
 
+
     </main>
+
 
     <div class="right">
 
