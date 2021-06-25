@@ -1,21 +1,17 @@
-.pagination {
-  display: inline-block;
-
+.page-item.active .page-link{
+  background-color: green !important;
+  border-color: green !important;
+  color: white !important;
 }
-.pagination .page-item .page-link{
-  color: black;
-  float: left;
-  padding: 8px 16px;
-  text-decoration: none;
-  transition: background-color .3s;
-}
-.pagination .page-link.active {
-  background-color: #4CAF50;
-  color: white;
-}
-.pagination .page-item.active {
-  background-color: #4CAF50;
-  color: white;
+.page-link{
+  color: green !important;
+  background-color: #CAF0C1 !important;
+  border: solid 1px green !important;
 }
 
-.pagination a:hover:not(.active) {background-color: #ddd;}
+
+
+/*Para corrigir o tamanho do botão do menu mobile*/
+.overlay button{
+  padding: 19px !important;
+}

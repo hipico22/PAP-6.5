@@ -11,6 +11,7 @@ if(!isset($_GET['pagina'])){
   include 'head.php';
   ?>
 <link rel="stylesheet" href="css/paginacao.css"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
 </head>
 
 <body onload="active()">
@@ -123,8 +124,8 @@ if(!isset($_GET['pagina'])){
         //Publicação
         echo '<div class="post">';
         echo '<a href="perfil.php?p='.$id_user.'&user='.$user.'"><img src="img/utilizadores/'.$user_img.'" class="iconm" ></a>';
-        echo '<h3>@'.$user.'<h3>';
-        echo '<h4>'.$titulo.'</h4>';
+        echo '<h3 style="margin-top:5px !important; font-size: 20px !important;">@'.$user.'<h3>';
+        echo '<h4 style="font-size: 20px !important;">'.$titulo.'</h4>';
         echo '<a target="_blank" href="img/posts/'.$imagem.'">';
         echo '<img src="img/posts/'.$imagem.'" alt="Imagem" class="responsive">';
         echo '</a>';
@@ -134,7 +135,7 @@ if(!isset($_GET['pagina'])){
 
       }
 
-      include 'paginacao.php';
+      include 'paginacao_main.php';
       ?>
 
 
