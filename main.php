@@ -16,6 +16,28 @@ if(!isset($_GET['pagina'])){
 
 <body onload="active()">
 
+<?php //Função para determinar à quanto tempo foi publicado o post
+  function timeago($date)
+  {
+    $timestamp = strtotime($date);
+
+    $strTime = array("segundo", "minuto", "hora", "dia", "mês", "ano");
+    $length = array("60","60","24","30","12","10");
+
+    $currentTime = time();
+
+    if($currentTime >= $timestamp) {
+      $diff     = time()- $timestamp;
+      for($i = 0; $diff >= $length[$i] && $i < count($length)-1; $i++) {
+        $diff = $diff / $length[$i];
+      }
+
+      $diff = round($diff);
+      return $diff . " " . $strTime[$i] . "(s) atrás ";
+    }
+  }
+?>
+
   <img class="backg" src="img/back.jpg">
 
   <!--<a href="main.php"><img class="logo" src="img/new-logo.png" width="300px" height="150px"></a>-->
@@ -124,13 +146,17 @@ if(!isset($_GET['pagina'])){
         //Publicação
         echo '<div class="post">';
         echo '<a href="perfil.php?p='.$id_user.'&user='.$user.'"><img src="img/utilizadores/'.$user_img.'" class="iconm" ></a>';
-        echo '<h3 style="margin-top:5px !important; font-size: 20px !important;">@'.$user.'<h3>';
+        echo '<h3 style="clear: right !important; margin-top:5px !important; font-size: 20px !important;">@'.$user.'<h3>';
         echo '<h4 style="font-size: 20px !important;">'.$titulo.'</h4>';
         echo '<a target="_blank" href="img/posts/'.$imagem.'">';
         echo '<img src="img/posts/'.$imagem.'" alt="Imagem" class="responsive">';
-        echo '</a>';
-        echo '<br><p>'.$descricao.'</p>';
-        echo 'Data: '.$data;
+        echo '</a><br>';
+        echo '<div class="desc_post"><p><strong>@'.$user.' </strong>'.$descricao.'</p></div>';
+
+        $StrTimeAgo = "";
+        $StrTimeAgo = timeago($data); //Executa a função
+
+        echo $StrTimeAgo;
         echo '</div>';
 
       }

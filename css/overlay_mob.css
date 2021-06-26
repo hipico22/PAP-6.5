@@ -49,7 +49,7 @@
       display: none;
   }
 
-  @media screen and (max-height: 800px) {
+  @media screen and (max-height: 900px) {
     .overlay1 a {font-size: 20px}
     .overlay1 .closebtn {
     font-size: 40px;
@@ -57,7 +57,7 @@
     right: 35px;
     }
   }
-  @media (max-width: 800px){
+  @media (max-width: 900px){
     .menubt{
       display: block;
     }

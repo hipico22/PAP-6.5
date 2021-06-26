@@ -195,7 +195,7 @@ border: 3px solid black;
 	 box-shadow: 0 0 0 2px #86b185, 0 0 #e2ffe3;
 	 transform: translate3d(0, 0, -1em);
 }
-@media (max-width: 800px){
+@media (max-width: 900px){
 .total{
   width: 100%;
   height: 100%;

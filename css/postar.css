@@ -9,7 +9,7 @@
 #form5{
   align-items: center; /*falta fazer isto */
 }
-@media (max-width: 800px){
+@media (max-width: 900px){
 
   #descricao{
     max-width: 250px;

@@ -134,7 +134,7 @@
             $num_linhas1 = mysqli_num_rows($resultado1);
             // Verifica se existem registos
             if ($num_linhas1 == 0){
-              echo "Não existem Posts para visualizar<br>";
+              echo '<div class="post">Este utilizador não tem publicações.</div>';
             }
             // Faz pergunta sobre a tabela
             $existe1 = mysqli_query($ligaBD,$sql4);
@@ -177,13 +177,13 @@
 
               $resultado2 = mysqli_query($ligaBD,$sql2);
               if (!$resultado2){
-                echo "<br> Erro: Acesso negado da consulta da tabela";
+                echo '<div class="post">Erro: Acesso negado da consulta da tabela</div>';
               }
               //Nº de registos devolvidos na ação sobre a tabela
               $num_linhas2 = mysqli_num_rows($resultado2);
               // Verifica se existem registos
               if ($num_linhas2 == 0){
-                echo "Não existem Posts para visualizar<br>";
+                echo '<div class="post">Este utilizador não tem publicações.</div>';
               }
               // Faz pergunta sobre a tabela
               $existe2 = mysqli_query($ligaBD,$sql2);
@@ -286,7 +286,7 @@
             $num_linhas1 = mysqli_num_rows($resultado1);
             // Verifica se existem registos
             if ($num_linhas1 == 0){
-              echo "Não existem Posts para visualizar<br>";
+              echo '<div class="post">Este utilizador não tem publicações.</div>';
             }
             // Faz pergunta sobre a tabela
             $existe1 = mysqli_query($ligaBD,$sql4);
@@ -335,7 +335,7 @@
               $num_linhas2 = mysqli_num_rows($resultado2);
               // Verifica se existem registos
               if ($num_linhas2 == 0){
-                echo "Não existem Posts para visualizar<br>";
+                echo '<div class="post">Este utilizador não tem publicações.</div>';
               }
               // Faz pergunta sobre a tabela
               $existe2 = mysqli_query($ligaBD,$sql2);
@@ -440,7 +440,7 @@
           $num_linhas1 = mysqli_num_rows($resultado1);
           // Verifica se existem registos
           if ($num_linhas1 == 0){
-            echo "Não existem Posts para visualizar<br>";
+            echo '<div class="post">Este utilizador não tem publicações.</div>';
           }
           // Faz pergunta sobre a tabela
           $existe1 = mysqli_query($ligaBD,$sql1);
@@ -489,7 +489,7 @@
             $num_linhas2 = mysqli_num_rows($resultado2);
             // Verifica se existem registos
             if ($num_linhas2 == 0){
-              echo "Não existem Posts para visualizar<br>";
+              echo '<div class="post">Este utilizador não tem publicações.</div>';
             }
             // Faz pergunta sobre a tabela
             $existe2 = mysqli_query($ligaBD,$sql2);
@@ -596,7 +596,7 @@
         $num_linhas1 = mysqli_num_rows($resultado1);
         // Verifica se existem registos
         if ($num_linhas1 == 0){
-          echo "Não existem Posts para visualizar<br>";
+          echo '<div class="post">Este utilizador não tem publicações.</div>';
         }
         // Faz pergunta sobre a tabela
         $existe1 = mysqli_query($ligaBD,$sql1);
@@ -645,7 +645,7 @@
           $num_linhas2 = mysqli_num_rows($resultado2);
           // Verifica se existem registos
           if ($num_linhas2 == 0){
-            echo "Não existem Posts para visualizar<br>";
+            echo '<div class="post">Este utilizador não tem publicações.</div>';
           }
           // Faz pergunta sobre a tabela
           $existe2 = mysqli_query($ligaBD,$sql2);
