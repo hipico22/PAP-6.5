@@ -284,11 +284,18 @@ main p{
 .seguir:hover{
   background-color: rgb(29, 136, 33);
 }
-
+.user_desc{
+  text-decoration: none;
+  color: black;
+}
+.user_desc:hover{
+  color: black !important;
+}
 .iconp{
   width: 150px;
   height: 150px;
   border-radius: 100px;
+  object-fit: cover;
 }
 .iconm{
   width: 80px;

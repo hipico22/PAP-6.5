@@ -10,6 +10,28 @@
 
 <body onload="active()">
 
+  <?php //Função para determinar à quanto tempo foi publicado o post
+    function timeago($date)
+    {
+      $timestamp = strtotime($date);
+
+      $strTime = array("segundo", "minuto", "hora", "dia", "mês", "ano");
+      $length = array("60","60","24","30","12","10");
+
+      $currentTime = time();
+
+      if($currentTime >= $timestamp) {
+        $diff     = time()- $timestamp;
+        for($i = 0; $diff >= $length[$i] && $i < count($length)-1; $i++) {
+          $diff = $diff / $length[$i];
+        }
+
+        $diff = round($diff);
+        return $diff . " " . $strTime[$i] . "(s) atrás ";
+      }
+    }
+  ?>
+
   <img class="backg" src="img/back.jpg">
 
 
@@ -203,14 +225,18 @@
 
               //Publicação
               echo '<div class="post">';
-              echo '<img src="img/utilizadores/'.$user_img.'" class="iconm" >';
+              echo '<a href="perfil.php?p='.$id_user.'&user='.$user.'"><img src="img/utilizadores/'.$user_img.'" class="iconm" ></a>';
               echo '<h3>@'.$user.'<h3>';
               echo '<h4>'.$titulo.'</h4>';
               echo '<a target="_blank" href="img/posts/'.$imagem.'">';
               echo '<img src="img/posts/'.$imagem.'" alt="Imagem" class="responsive">';
               echo '</a>';
-              echo '<br><p>'.$descricao.'</p>';
-              echo 'Data: '.$data;
+              echo '<div class="desc_post"><p><a class="user_desc" href="perfil.php?p='.$id_user.'&user='.$user.'"><strong>@'.$user.' </strong></a>'.$descricao.'</p></div>';
+
+              $StrTimeAgo = "";
+              $StrTimeAgo = timeago($data); //Executa a função
+
+              echo $StrTimeAgo;
               echo '</div>';
 
             }
@@ -355,14 +381,18 @@
 
               //Publicação
               echo '<div class="post">';
-              echo '<img src="img/utilizadores/'.$user_img.'" class="iconm" >';
+              echo '<a href="perfil.php?p='.$id_user.'&user='.$user.'"><img src="img/utilizadores/'.$user_img.'" class="iconm" ></a>';
               echo '<h3>@'.$user.'<h3>';
               echo '<h4>'.$titulo.'</h4>';
               echo '<a target="_blank" href="img/posts/'.$imagem.'">';
               echo '<img src="img/posts/'.$imagem.'" alt="Imagem" class="responsive">';
               echo '</a>';
-              echo '<br><p>'.$descricao.'</p>';
-              echo 'Data: '.$data;
+              echo '<div class="desc_post"><p><a class="user_desc" href="perfil.php?p='.$id_user.'&user='.$user.'"><strong>@'.$user.' </strong></a>'.$descricao.'</p></div>';
+
+              $StrTimeAgo = "";
+              $StrTimeAgo = timeago($data); //Executa a função
+
+              echo $StrTimeAgo;
               echo '</div>';
 
             }
@@ -509,14 +539,18 @@
 
             //Publicação
             echo '<div class="post">';
-            echo '<img src="img/utilizadores/'.$user_img.'" class="iconm" >';
+            echo '<a href="perfil.php?p='.$id_user.'&user='.$user.'"><img src="img/utilizadores/'.$user_img.'" class="iconm" ></a>';
             echo '<h3>@'.$user.'<h3>';
             echo '<h4>'.$titulo.'</h4>';
             echo '<a target="_blank" href="img/posts/'.$imagem.'">';
             echo '<img src="img/posts/'.$imagem.'" alt="Imagem" class="responsive">';
             echo '</a>';
-            echo '<br><p>'.$descricao.'</p>';
-            echo 'Data: '.$data;
+            echo '<div class="desc_post"><p><a class="user_desc" href="perfil.php?p='.$id_user.'&user='.$user.'"><strong>@'.$user.' </strong></a>'.$descricao.'</p></div>';
+
+            $StrTimeAgo = "";
+            $StrTimeAgo = timeago($data); //Executa a função
+
+            echo $StrTimeAgo;
             echo '</div>';
 
           }
@@ -665,14 +699,18 @@
 
           //Publicação
           echo '<div class="post">';
-          echo '<img src="img/utilizadores/'.$user_img.'" class="iconm" >';
+          echo '<a href="perfil.php?p='.$id_user.'&user='.$user.'"><img src="img/utilizadores/'.$user_img.'" class="iconm" ></a>';
           echo '<h3>@'.$user.'<h3>';
           echo '<h4>'.$titulo.'</h4>';
           echo '<a target="_blank" href="img/posts/'.$imagem.'">';
           echo '<img src="img/posts/'.$imagem.'" alt="Imagem" class="responsive">';
           echo '</a>';
-          echo '<br><p>'.$descricao.'</p>';
-          echo 'Data: '.$data;
+          echo '<div class="desc_post"><p><a class="user_desc" href="perfil.php?p='.$id_user.'&user='.$user.'"><strong>@'.$user.' </strong></a>'.$descricao.'</p></div>';
+
+          $StrTimeAgo = "";
+          $StrTimeAgo = timeago($data); //Executa a função
+
+          echo $StrTimeAgo;
           echo '</div>';
 
         }

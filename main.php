@@ -151,7 +151,7 @@ if(!isset($_GET['pagina'])){
         echo '<a target="_blank" href="img/posts/'.$imagem.'">';
         echo '<img src="img/posts/'.$imagem.'" alt="Imagem" class="responsive">';
         echo '</a><br>';
-        echo '<div class="desc_post"><p><strong>@'.$user.' </strong>'.$descricao.'</p></div>';
+        echo '<div class="desc_post"><p><a class="user_desc" href="perfil.php?p='.$id_user.'&user='.$user.'"><strong>@'.$user.' </strong></a>'.$descricao.'</p></div>';
 
         $StrTimeAgo = "";
         $StrTimeAgo = timeago($data); //Executa a função
