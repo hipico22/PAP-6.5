@@ -59,6 +59,8 @@
           $("#message-box").scrollTop($("#message-box")[0].scrollHeight);
         }
 
+        //setInterval(scroll, 1500);
+
         setInterval(refreshMessages, 400);
         function refreshMessages() {
 
@@ -68,6 +70,7 @@
             dataType: 'html',
             success: function(data) {
               $('#box').html(data); // data came back ok, so display it
+
             },
             error: function() {
               $('#box').prepend('Error retrieving new messages..');
@@ -95,7 +98,7 @@
       $(document).ready(function() {
         $('#butsave').on('click', function() {
           $("#butsave").attr("disabled", "disabled");
-
+          scroll();
           var msg = $('#msg').val(); //recebe o valor da mensagem
           //window.alert(msg);
           if(msg!=""){
@@ -113,6 +116,7 @@
                   $('#fupForm').find('input:text').val('');
                   $("#success").show();
                   $('#success').html('Data added successfully !');
+
                   //var chat = $("#message-box");
                   //chat.scrollTop($chat.height());
                 }

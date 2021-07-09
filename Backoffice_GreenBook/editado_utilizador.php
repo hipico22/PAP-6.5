@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <?php
 	include('valida.php');
-?>	
+?>
 <html lang="pt-pt">
 
 <head>
@@ -26,9 +26,9 @@ include ('nav.php'); //NAV esquerdo
             <div id="content">
 
                 <!-- Topbar -->
-                
+
                 <?php include ('topbar.php'); ?>
-                
+
                 <!-- End of Topbar -->
 
                 <!-- Begin Page Content -->
@@ -44,31 +44,31 @@ include ('nav.php'); //NAV esquerdo
                     <div id="content-wrapper">
 		<div align ='center'>
 		<?php
-			error_reporting(0);            
+			error_reporting(0);
 
-			include ("ligacaobd.php");	
+			include ("ligacaobd.php");
             //captar as variáveis do array superglobal POST)
             echo 'awdsd'.$_Post['id'];
             die();
             $ID = $_Post['id'];
             $Nome = $_Post['nome'];
-			$User = $_Post['user'];
-			$Email = $_Post['email'];
+						$User = $_Post['user'];
+						$Email = $_Post['email'];
             $Idade = $_Post['idade'];
-			$Imagem = $_Post['imagem'];
+						$Imagem = $_Post['imagem'];
             $Pais = $_Post['pais'];
             $Criacao = $_Post['criacao'];
             $Estado = $_Post['estado'];
-          
+
 			$sql = "UPDATE utilizador SET Nome = '".$Nome."', User = '".$User."', Email = '".$Email."', Idade = '".$Idade."' Imagem = '".$Imagem."' Pais = '".$Pais."' Criacao = '".$Cricao."' Estado='".$Estado."'
-                        WHERE  Id_Utilizador =  '".$ID."';";	
-                 
+                        WHERE  Id_Utilizador =  '".$ID."';";
+
                  echo $sql;
                  die();
-				$altera = mysqli_query($ligaBD,$sql); 
+				$altera = mysqli_query($ligaBD,$sql);
                 echo "Alteração efetuada com sucesso";
                 echo $ID;
-            
+
 		?>
 			<form name="form4" method="POST" action="editar1_utilizador.php" align='center' onsubmit="return validateForm()">
 					<div class="group"></div>

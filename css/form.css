@@ -196,10 +196,7 @@ border: 3px solid black;
 	 transform: translate3d(0, 0, -1em);
 }
 @media (max-width: 900px){
-.total{
-  width: 100%;
-  height: 100%;
-}
+
 .form_inicio{
   top: 0px;
   right: 0px;

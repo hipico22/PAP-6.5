@@ -94,7 +94,7 @@ $nregistos=mysqli_num_rows($existe);
     echo '<div class="user">';
     echo '<a class="perfil_direita" href="perfil.php?p='.$id_s.'&user='.$user.'"><img src="img/utilizadores/'.$img.'" class="user-img"></a>';
     echo '    <div class="username">@'.$user;
-    echo '      <div class="user-status"></div>';
+  //  echo '      <div class="user-status"></div>';
     echo '    </div>';
     echo '</div>';
   }

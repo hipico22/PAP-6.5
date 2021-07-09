@@ -10,6 +10,39 @@
   margin-right: auto;
   text-align: center;
 }
+.bott_post{
+  display: flex;
+  justify-content: space-between;
+}
+.data{
+  margin-top: 35px;
+}
+.numero_likes{
+  padding: 15px;
+  color: green;
+}
+.like_button{
+  object-fit: cover;
+  padding: 5px;
+  padding-left: 8px;
+  border-radius: 25px;
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+.like_button:hover{
+  box-shadow: 0px 2px 15px gray;
+}
+.like_button_active{
+  object-fit: cover;
+  padding: 5px;
+  padding-left: 8px;
+  border-radius: 25px;
+  position: relative;
+  display: flex;
+  cursor: pointer;
+  box-shadow: 0px 2px 15px green;
+}
 
 .responsive:hover{
 box-shadow: 0 0 2px 1px rgba(0, 26, 34, 0.658);
@@ -483,6 +516,7 @@ main::-webkit-scrollbar-thumb {
 
   main {
     margin: 0;
+    padding: 0 !important;
   }
 
   .right{

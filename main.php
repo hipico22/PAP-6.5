@@ -3,6 +3,7 @@
 if(!isset($_GET['pagina'])){
   header('LOCATION:main.php?pagina=1');
 }
+
 ?>
 
 <html>
@@ -12,9 +13,11 @@ if(!isset($_GET['pagina'])){
   ?>
 <link rel="stylesheet" href="css/paginacao.css"/>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 </head>
 
 <body onload="active()">
+
 
 <?php //Função para determinar à quanto tempo foi publicado o post
   function timeago($date)
@@ -27,7 +30,7 @@ if(!isset($_GET['pagina'])){
     $currentTime = time();
 
     if($currentTime >= $timestamp) {
-      $diff     = time()- $timestamp;
+      $diff  = time()- $timestamp;
       for($i = 0; $diff >= $length[$i] && $i < count($length)-1; $i++) {
         $diff = $diff / $length[$i];
       }
@@ -37,6 +40,51 @@ if(!isset($_GET['pagina'])){
     }
   }
 ?>
+
+<?php
+//Sistema de Likes
+if(isset($_POST['liked'])){
+  ?>
+  <script>
+console.log("cenas do mal");
+</script>
+<?php
+  $id_post = $_POST['id_post'];
+  $result = "SELECT * FROM post WHERE Id_Post = $id_post";
+
+  $existe3 = mysqli_query($ligaBD,$result);
+
+  $dados3 = mysqli_fetch_array($existe3);
+  $n = $dados3['Likes'];
+
+  $result1 = "UPDATE post SET Likes = '$n' + 1 WHERE id='$id_post'";
+
+  $existe4 = mysqli_query($ligaBD,$result1);
+
+  $id = $_SESSION['Id_Utilizador'];
+  $result2 = "INSERT INTO likes(id_user, id_post) VALUES('$id', '$id_post')";
+  $existe5 = mysqli_query($ligaBD,$result2);
+  exit();
+}
+
+if(isset($_POST['unliked'])){
+  $id_post = $_POST['id_post'];
+  $result = "SELECT * FROM post WHERE Id_Post = $id_post";
+
+  $existe3 = mysqli_query($ligaBD,$result);
+
+  $dados3 = mysqli_fetch_array($existe3);
+  $n = $dados3['Likes'];
+
+  $result1 = "UPDATE post SET Likes = '$n' - 1 WHERE Id_Post ='$id_post'";
+  $existe4 = mysqli_query($ligaBD,$result1);
+
+  $id = $_SESSION['Id_Utilizador'];
+  $result2 = "DELETE INTO likes WHERE id_post = '$id_post' AND id_user = '$id'";
+  $existe5 = mysqli_query($ligaBD,$result2);
+  exit();
+}
+ ?>
 
   <img class="backg" src="img/back.jpg">
 
@@ -113,6 +161,7 @@ if(!isset($_GET['pagina'])){
         $descricao = $dados['Descricao'];
         $imagem = $dados['Imagem'];
         $data = $dados['Dia'];
+        $likes = $dados['Likes'];
         $estado = $dados['Estado'];
 
         $sql1 = "SELECT Nome, Imagem, User From utilizador Where Id_Utilizador = $id_user ";
@@ -151,12 +200,40 @@ if(!isset($_GET['pagina'])){
         echo '<a target="_blank" href="img/posts/'.$imagem.'">';
         echo '<img src="img/posts/'.$imagem.'" alt="Imagem" class="responsive">';
         echo '</a><br>';
+
         echo '<div class="desc_post"><p><a class="user_desc" href="perfil.php?p='.$id_user.'&user='.$user.'"><strong>@'.$user.' </strong></a>'.$descricao.'</p></div>';
 
         $StrTimeAgo = "";
         $StrTimeAgo = timeago($data); //Executa a função
 
+        echo '<div class="bott_post">';
+
+        echo '<div class="data">';
         echo $StrTimeAgo;
+        echo '</div>';
+
+        $res = "SELECT * FROM likes WHERE id_user = ".$_SESSION['Id_Utilizador']." AND id_post = ".$id_post."";
+
+        // Faz pergunta sobre a tabela
+        $existe2 = mysqli_query($ligaBD,$res);
+
+        $dados2 = mysqli_fetch_array($existe2);
+
+        if(mysqli_num_rows($existe2)== 1){
+          //Se o utilizador já tiver posto likes
+          echo '<div id="'.$id_post.'" class="like_button_active">';
+          echo '<img width="50px;" src="img/like.png" id="like_button">';
+          echo '<div class="numero_likes">'.$likes.'</div>';
+          echo '</div>';
+        }else{
+          //Se o utilizador não tiver like no post
+          echo '<div id="'.$id_post.'" class="like_button">';
+          echo '<input type="image" width="50px;" src="img/like.png" id="like_button">';
+          echo '<div class="numero_likes">'.$likes.'</div>';
+          echo '</div>';
+        }
+
+        echo '</div>';
         echo '</div>';
 
       }
@@ -173,6 +250,48 @@ if(!isset($_GET['pagina'])){
       <?php include ('right.php'); ?>
 
     </div>
+
+    <script type="text/javascript">
+    $(document).ready(function(){
+      //Quando o user clica no likes
+      $('.like_button').click(function(){
+          var id_post = $(this).attr('id');
+          console.log("dar like");
+          $.ajax({
+            url: 'index.php',
+            type: 'post',
+            async: false,
+            data:{
+              'liked': 1,
+              'id_post': id_post
+
+            },
+
+            success:function(){
+
+            }
+          })
+      })
+      //Quando o user retira o like
+      $('.like_button_active').click(function(){
+          var id_post = $(this).attr('id');
+          console.log("retirar like");
+          $.ajax({
+            url: 'main.php',
+            type: 'post',
+            async: false,
+            data:{
+              'unliked': 1,
+              'id_post': id_post
+            },
+            success:function(){
+
+            }
+          })
+      })
+    })
+    </script>
+
 
     <script src="js/script.js"></script>
     <script src="js/Home.js"></script>

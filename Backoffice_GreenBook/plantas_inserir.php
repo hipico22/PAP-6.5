@@ -12,15 +12,6 @@ include ('valida.php');
 
 <body id="page-top">
 
-	<?php
-	if(isset($_GET['f'])){
-		if($_GET['f']==1)
-		{
-			header('LOCATION:plantas_mostrar.php');
-		}
-	}
-
-	?>
 	<!-- Page Wrapper -->
 	<div id="wrapper">
 
@@ -86,7 +77,8 @@ include ('valida.php');
 
 
 							$sql = "SELECT Nome_pt FROM plantas WHERE Nome_pt = '$Nome'";	//Verifica se já existe um registo com o mesmo nome
-
+							$sql;
+							die();
 							$ligaBD->next_result();
 							$resultado = mysqli_query($ligaBD,$sql);
 							//guarda o nº de registos devolvidos
@@ -97,8 +89,7 @@ include ('valida.php');
 
 								$sql="INSERT INTO `plantas`(`Nome_pt`, `Nome_lt`, `Descricao`, `Cor_predominante`, `Imagem`, `Tipo`, `Estado`)
 								VALUES ('$Nome', '$Nome_LT', '$Descricao', '$Cor', '$Imagem', '$Tipo','$Estado')";
-								echo $sql;
-								die();
+
 								$faz_insere_registo = mysqli_query($ligaBD,$sql);
 								$ligaBD->next_result();
 								if (!$faz_insere_registo){
@@ -116,7 +107,7 @@ include ('valida.php');
 						?>
 
 
-						<form name="form" method="POST" action="plantas_inserir.php?f=1" enctype="multipart/form-data">
+						<form name="form" method="POST" action="plantas_inserir.php?#" enctype="multipart/form-data">
 							<div class="form-group">
 								<div class="form-row">
 									<div class="col-md-12">
@@ -183,7 +174,7 @@ include ('valida.php');
 								</div>
 							</div>
 						</div>
-						<input class="btn btn-primary btn-block" type="submit" class="button" value="Inserir Planta" name="publicar"></input>
+						<input class="btn btn-primary btn-block" type="submit" id="publicar" class="button" value="Inserir Planta" name="publicar"></input>
 						<div>
 							<table>
 								<tr>

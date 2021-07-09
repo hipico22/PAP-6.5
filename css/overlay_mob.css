@@ -44,8 +44,12 @@
     font-size: 60px;
   }
   .menubt{
+      background-color: #233329;
+      background-image: linear-gradient(315deg, #233329 0%, #63d471 74%);
+      margin: 0px;
       font-size:30px;
       cursor:pointer;
+      padding: 2%;
       display: none;
   }
 
@@ -55,11 +59,13 @@
     font-size: 40px;
     top: 15px;
     right: 35px;
+
     }
   }
   @media (max-width: 900px){
     .menubt{
       display: block;
+      margin-bottom: 10px !important;
     }
     .tabela_plantas{
       width: 100%;
