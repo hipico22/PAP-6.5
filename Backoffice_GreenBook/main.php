@@ -37,22 +37,22 @@ include('valida.php');
 					<!-- Page Heading -->
 					<?php
 					include ('ligacaobd.php');
-					$sql = "SELECT * FROM utilizador";
+					$sql = "SELECT * FROM utilizador"; // Select dos dados da tabela utilizadores
 					//echo $sql;
 					$resultado = mysqli_query($ligaBD,$sql);
 					if (!$resultado){
 						echo "<br> Erro: Acesso negado da consulta da tabela";
 					}
 					//Nº de registos devolvidos na ação sobre a tabela
-					$num_linhas = mysqli_num_rows($resultado);
+					$num_linhas = mysqli_num_rows($resultado); //Número de utilizadores
 					// Verifica se existem registos
 
 
-					$sql1 = "SELECT * FROM post";
+					$sql1 = "SELECT * FROM post"; // Select dos dados da tabela post
 
 					$resultado1 = mysqli_query($ligaBD,$sql1);
 
-					$num_post = mysqli_num_rows($resultado1);
+					$num_post = mysqli_num_rows($resultado1); //Número de post
 
 					echo '<h1 class="h3 mb-2 text-gray-800">Número de Utilizadores:</h1>';
 					echo '<p class="mb-4">'.$num_linhas;

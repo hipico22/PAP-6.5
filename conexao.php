@@ -1,6 +1,6 @@
 <?php
 // Liga ao MySQL 'localhost','root'
-$ligaBD = mysqli_connect('localhost','root');
+$ligaBD = mysqli_connect('localhost','root'); 
 
 if (!$ligaBD){
   echo "<br>Erro: Não foi possivel escolher ou estabelecer ligação com o MySQL";

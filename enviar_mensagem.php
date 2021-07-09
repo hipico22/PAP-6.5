@@ -6,13 +6,13 @@ $msg = $_POST['msg'];
 $estado = 1;
 
 $sql = "INSERT INTO `mensagem`(`sender_userid`,  `msg`, `momento`, `estado`)
-VALUES ('$sender_user', '$msg', NOW(), '$estado')";
+VALUES ('$sender_user', '$msg', NOW(), '$estado')"; //Insert da mensagem
 
 if (mysqli_query($ligaBD, $sql)){
-  echo json_encode(array("statusCode"=>200));
+  echo json_encode(array("statusCode"=>200)); //Valor de que correu tudo
 }
 else{
-  echo json_encode(array("statusCode"=>201));
+  echo json_encode(array("statusCode"=>201)); //Da valor para mostrar o erro
 }
-mysqli_close($ligaBD);
+mysqli_close($ligaBD); //Fehca a ligação com a base de dados
 ?>

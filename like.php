@@ -24,7 +24,7 @@ if(isset($_POST['liked'])){ //Quando for enviado via post o valor de liked
   $dados3 = mysqli_fetch_array($existe3);
   $n = $dados3['Likes'];
 
-  $result1 = "UPDATE post SET Likes = '$n' + '$add' WHERE Id_Post ='$id_post'";
+  $result1 = "UPDATE post SET Likes = '$n' + '$add' WHERE Id_Post ='$id_post'"; //Atualiza o número de likes do post
 
   $existe4 = mysqli_query($ligaBD,$result1);
 
@@ -32,9 +32,9 @@ if(isset($_POST['liked'])){ //Quando for enviado via post o valor de liked
 
   if($liked == 1)
   {
-    $result2 = "INSERT INTO likes(id_user, id_post) VALUES('$id', '$id_post')";
+    $result2 = "INSERT INTO likes(id_user, id_post) VALUES('$id', '$id_post')"; //Adiciona o like
   }else{
-    $result2 = "DELETE FROM likes WHERE id_user = '$id' AND id_post = '$id_post'";
+    $result2 = "DELETE FROM likes WHERE id_user = '$id' AND id_post = '$id_post'"; //Retira o like
   }
 
   $existe5 = mysqli_query($ligaBD,$result2);

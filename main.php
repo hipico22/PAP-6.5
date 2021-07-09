@@ -22,21 +22,21 @@ if(!isset($_GET['pagina'])){
   <?php //Função para determinar à quanto tempo foi publicado o post
   function timeago($date)
   {
-    $timestamp = strtotime($date);
+    $timestamp = strtotime($date); 
 
-    $strTime = array("segundo", "minuto", "hora", "dia", "mês", "ano");
-    $length = array("60","60","24","30","12","10");
+    $strTime = array("segundo", "minuto", "hora", "dia", "mês", "ano"); //array com palavras
+    $length = array("60","60","24","30","12","10");   //array com números
 
-    $currentTime = time();
+    $currentTime = time(); //Tempo atual
 
     if($currentTime >= $timestamp) {
-      $diff  = time()- $timestamp;
+      $diff  = time()- $timestamp; //Calcula a diferença entre o tempo guardado e o atual
       for($i = 0; $diff >= $length[$i] && $i < count($length)-1; $i++) {
         $diff = $diff / $length[$i];
       }
 
-      $diff = round($diff);
-      return $diff . " " . $strTime[$i] . "(s) atrás ";
+      $diff = round($diff); 
+      return $diff . " " . $strTime[$i] . "(s) atrás ";  //Escreve a diferença e se é segundo, minuto...
     }
   }
   ?>
@@ -209,12 +209,12 @@ if(!isset($_GET['pagina'])){
     </div>
 
     <script type="text/javascript">
-    $(document).ready(function(){
+    $(document).ready(function(){ //É chamada quando a página abre
       //Quando o user clica no likes
-      $('.btn_like').click(function(){
+      $('.btn_like').click(function(){    //É chamada quando clicam no botão do like
         var id_post = $(this).attr('id');
         var like = 1;
-        if($('#' + id_post).hasClass('like_button')){
+        if($('#' + id_post).hasClass('like_button')){ //Verifica se o botão tem a class "like_button
 
           console.log("dar like");
           like = 1;
@@ -222,7 +222,7 @@ if(!isset($_GET['pagina'])){
           console.log("tirar like");
           like = 0;
         }
-        $.post("like.php",
+        $.post("like.php",    //Chama o like.php para atualizar o número de likes
         {
           'liked': like,
           'id_post': id_post
@@ -231,13 +231,13 @@ if(!isset($_GET['pagina'])){
         {
           data = JSON.parse(data);
           if(data.liked == 1){
-            $('#' + id_post).removeClass('like_button');
-            $('#' + id_post).addClass('like_button_active');
-          }else{
-            $('#' + id_post).removeClass('like_button_active');
-            $('#' + id_post).addClass('like_button');
+            $('#' + id_post).removeClass('like_button'); //Remove a class de botão normal
+            $('#' + id_post).addClass('like_button_active'); //Adiciona a class de botão clicado
+          }else{ 
+            $('#' + id_post).removeClass('like_button_active'); //Remove a class de botão clicado
+            $('#' + id_post).addClass('like_button'); //Adiciona a class de botão normal
           }
-          $('#' + id_post + ' .numero_likes').html(data.num_likes);
+          $('#' + id_post + ' .numero_likes').html(data.num_likes); //Atualiza o número de likes
 
         });
       });

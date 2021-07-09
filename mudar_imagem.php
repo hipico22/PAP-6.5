@@ -46,7 +46,7 @@
     <main>
       <?php
       include ('left_mob.php');
-    ?>
+      ?>
 
       <div class="backg"></div>
 
