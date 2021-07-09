@@ -63,54 +63,63 @@ include ('valida.php');
 							// recebe a descrição
 
 							// pasta para a imagem
-							$target = "../img/plantas/".basename($imagem);
+							$target = "css/".basename($imagem);
 
+							$temp = explode(".", $imagem); //Divide o nome da imagem em dois, dividindo no ponto
 
 							if (move_uploaded_file($_FILES['imagem']['tmp_name'], $target)) {
 								$msg = "Imagem carregada com sucesso!";
+
+								$valor = rand();
+			          $newname = $temp[0].$valor.'.'.$temp[1];
+
+								rename("css/$imagem", "../img/plantas/$newname");
+
+
+
+
+															include("ligacaobd.php");
+															//captar as variáveis do array superglobal POST)
+															$Nome = $_POST['nome'];
+															$Nome_LT = $_POST['nome_lt'];
+															$Descricao = $_POST['descricao'];
+															$Cor = $_POST['cor'];
+															$Imagem = basename($imagem);
+															$Tipo = $_POST['tipo'];
+															$Estado = $_POST['estado'];
+
+
+
+															$sql = "SELECT Nome_pt FROM plantas WHERE Nome_pt = '$Nome'";	//Verifica se já existe um registo com o mesmo nome
+
+															$ligaBD->next_result();
+															$resultado = mysqli_query($ligaBD,$sql);
+															//guarda o nº de registos devolvidos
+															$num_linhas = mysqli_num_rows($resultado);
+
+															//se forem devolvidos ZERO registos, então não existe registo igual na BD
+															if($num_linhas ==0){
+
+																$sql="INSERT INTO `plantas`(`Nome_pt`, `Nome_lt`, `Descricao`, `Cor_predominante`, `Imagem`, `Tipo`, `Estado`)
+																VALUES ('$Nome', '$Nome_LT', '$Descricao', '$Cor', '$newname', '$Tipo','$Estado')";
+
+																$faz_insere_registo = mysqli_query($ligaBD,$sql);
+																$ligaBD->next_result();
+																if (!$faz_insere_registo){
+																	echo "Erro a inserir registo!";
+																}
+																else{
+																	echo "Planta inserido com sucesso";
+																}
+															}
+															else{ //se existem registos com email e user inseridos no formulário
+																echo "A planta com o nome ".$Nome." já se encontra registada!<br>";
+															}
+
 							}else{
 								$msg = "Erro ao Inserir Imagem";
 							}
 
-
-
-							include("ligacaobd.php");
-							//captar as variáveis do array superglobal POST)
-							$Nome = $_POST['nome'];
-							$Nome_LT = $_POST['nome_lt'];
-							$Descricao = $_POST['descricao'];
-							$Cor = $_POST['cor'];
-							$Imagem = basename($imagem);
-							$Tipo = $_POST['tipo'];
-							$Estado = $_POST['estado'];
-
-
-
-							$sql = "SELECT Nome_pt FROM plantas WHERE Nome_pt = '$Nome'";	//Verifica se já existe um registo com o mesmo nome
-
-							$ligaBD->next_result();
-							$resultado = mysqli_query($ligaBD,$sql);
-							//guarda o nº de registos devolvidos
-							$num_linhas = mysqli_num_rows($resultado);
-
-							//se forem devolvidos ZERO registos, então não existe registo igual na BD
-							if($num_linhas ==0){
-
-								$sql="INSERT INTO `plantas`(`Nome_pt`, `Nome_lt`, `Descricao`, `Cor_predominante`, `Imagem`, `Tipo`, `Estado`)
-								VALUES ('$Nome', '$Nome_LT', '$Descricao', '$Cor', '$Imagem', '$Tipo','$Estado')";
-
-								$faz_insere_registo = mysqli_query($ligaBD,$sql);
-								$ligaBD->next_result();
-								if (!$faz_insere_registo){
-									echo "Erro a inserir registo!";
-								}
-								else{
-									echo "Planta inserido com sucesso";
-								}
-							}
-							else{ //se existem registos com email e user inseridos no formulário
-								echo "A planta com o nome ".$Nome." já se encontra registada!<br>";
-							}
 
 						}
 

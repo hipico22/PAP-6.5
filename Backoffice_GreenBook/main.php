@@ -54,10 +54,10 @@ include('valida.php');
 
 					$num_post = mysqli_num_rows($resultado1);
 
-					echo '<h1 class="h3 mb-2 text-gray-800">Número de Utilizadores</h1>';
+					echo '<h1 class="h3 mb-2 text-gray-800">Número de Utilizadores:</h1>';
 					echo '<p class="mb-4">'.$num_linhas;
 					echo '</p>';
-					echo '<h1 class="h3 mb-2 text-gray-800">Número de Publicações</h1>';
+					echo '<h1 class="h3 mb-2 text-gray-800">Número de Publicações:</h1>';
 					echo '<p class="mb-4">'.$num_post;
 					echo '</p>';
 					?>

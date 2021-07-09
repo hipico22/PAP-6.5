@@ -53,6 +53,7 @@
       <div id="content">
 
         <script>
+
         //////////////////////////////////////
         //parte para dar refresh na caixa
         function scroll(){
@@ -96,6 +97,8 @@
       //Parte do Insert
 
       $(document).ready(function() {
+        var div = document.getElementById('message-box');
+        div.scrollTop = div.scrollHeight - div.clientHeight; //para dar scroll down
         $('#butsave').on('click', function() {
           $("#butsave").attr("disabled", "disabled");
           scroll();

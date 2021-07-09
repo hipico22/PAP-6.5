@@ -1,11 +1,16 @@
 <!-- Validação da sessão -->
-<?php include ('valida.php'); ?>
+<?php include ('valida.php');
+if(!isset($_GET['pagina'])){
+  header('LOCATION:perfil.php?pagina=1');
+}
 
+?>
 <html>
 <head>
   <?php
   include 'head.php';
   ?>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 </head>
 
 <body onload="active()">
@@ -193,6 +198,7 @@
               $descricao = $dados1['Descricao'];
               $imagem = $dados1['Imagem'];
               $data = $dados1['Dia'];
+              $likes = $dados1['Likes'];
               $estado = $dados1['Estado'];
 
               $sql2 = "SELECT Nome, Imagem, User From utilizador Where User = '".$user_sec."' ";
@@ -236,10 +242,35 @@
               $StrTimeAgo = "";
               $StrTimeAgo = timeago($data); //Executa a função
 
+              echo '<div class="bott_post">';
+
+              echo '<div class="data">';
               echo $StrTimeAgo;
               echo '</div>';
 
+              ///////////////////////////////////////////////Sistemas de Likes
+              $res = "SELECT * FROM likes WHERE id_user = ".$_SESSION['Id_Utilizador']." AND id_post = ".$id_post."";
+
+              // Faz pergunta sobre a tabela
+              $existe2 = mysqli_query($ligaBD,$res);
+
+              $dados2 = mysqli_fetch_array($existe2);
+
+              if(mysqli_num_rows($existe2)== 1){
+                //Se o utilizador já tiver posto likes
+                echo '<div id="'.$id_post.'" class="like_button_active btn_like">';
+                echo '<img width="50px;" src="img/like.png" id="like_button">';
+                echo '<div class="numero_likes">'.$likes.'</div>';
+                echo '</div>';
+              }else{
+                //Se o utilizador não tiver like no post
+                echo '<div id="'.$id_post.'" class="like_button btn_like">';
+                echo '<input type="image" width="50px;" src="img/like.png" id="like_button">';
+                echo '<div class="numero_likes">'.$likes.'</div>';
+                echo '</div>';
+              }
             }
+            echo'</div>';
             echo'</div>';
 
 
@@ -349,6 +380,7 @@
               $descricao = $dados1['Descricao'];
               $imagem = $dados1['Imagem'];
               $data = $dados1['Dia'];
+              $likes = $dados1['Likes'];
               $estado = $dados1['Estado'];
 
               $sql2 = "SELECT Nome, Imagem, User From utilizador Where User = '".$user_sec."' ";
@@ -395,8 +427,31 @@
               echo $StrTimeAgo;
               echo '</div>';
 
+              ///////////////////////////////////////////////Sistemas de Likes
+              $res = "SELECT * FROM likes WHERE id_user = ".$_SESSION['Id_Utilizador']." AND id_post = ".$id_post."";
+
+              // Faz pergunta sobre a tabela
+              $existe2 = mysqli_query($ligaBD,$res);
+
+              $dados2 = mysqli_fetch_array($existe2);
+
+              if(mysqli_num_rows($existe2)== 1){
+                //Se o utilizador já tiver posto likes
+                echo '<div id="'.$id_post.'" class="like_button_active btn_like">';
+                echo '<img width="50px;" src="img/like.png" id="like_button">';
+                echo '<div class="numero_likes">'.$likes.'</div>';
+                echo '</div>';
+              }else{
+                //Se o utilizador não tiver like no post
+                echo '<div id="'.$id_post.'" class="like_button btn_like">';
+                echo '<input type="image" width="50px;" src="img/like.png" id="like_button">';
+                echo '<div class="numero_likes">'.$likes.'</div>';
+                echo '</div>';
+              }
             }
             echo'</div>';
+            echo'</div>';
+
           }
         }else{
 
@@ -507,6 +562,7 @@
             $descricao = $dados1['Descricao'];
             $imagem = $dados1['Imagem'];
             $data = $dados1['Dia'];
+            $likes = $dados1['Likes'];
             $estado = $dados1['Estado'];
 
             $sql2 = "SELECT Nome, Imagem, User From utilizador Where Id_Utilizador = $id_user ";
@@ -550,15 +606,40 @@
             $StrTimeAgo = "";
             $StrTimeAgo = timeago($data); //Executa a função
 
+            echo '<div class="bott_post">';
+
+            echo '<div class="data">';
             echo $StrTimeAgo;
             echo '</div>';
 
-          }
+            ///////////////////////////////////////////////Sistemas de Likes
+            $res = "SELECT * FROM likes WHERE id_user = ".$_SESSION['Id_Utilizador']." AND id_post = ".$id_post."";
+
+            // Faz pergunta sobre a tabela
+            $existe2 = mysqli_query($ligaBD,$res);
+
+            $dados2 = mysqli_fetch_array($existe2);
+
+            if(mysqli_num_rows($existe2)== 1){
+              //Se o utilizador já tiver posto likes
+              echo '<div id="'.$id_post.'" class="like_button_active btn_like">';
+              echo '<img width="50px;" src="img/like.png" id="like_button">';
+              echo '<div class="numero_likes">'.$likes.'</div>';
+              echo '</div>';
+            }else{
+              //Se o utilizador não tiver like no post
+              echo '<div id="'.$id_post.'" class="like_button btn_like">';
+              echo '<input type="image" width="50px;" src="img/like.png" id="like_button">';
+              echo '<div class="numero_likes">'.$likes.'</div>';
+              echo '</div>';
+            }
+
+          echo'</div>';
           echo'</div>';
 
-
         }//Fim do else (!empty($user_sec))
-      }else//Fim do if inicial
+
+    }  }else//Fim do if inicial
       {
         ///////////////////////////////////////////////////////////////////
         //Apartir daqui é quando o utilizador clica no perfil que está no menu
@@ -667,6 +748,7 @@
           $descricao = $dados1['Descricao'];
           $imagem = $dados1['Imagem'];
           $data = $dados1['Dia'];
+          $likes = $dados1['Likes'];
           $estado = $dados1['Estado'];
 
           $sql2 = "SELECT Nome, Imagem, User From utilizador Where Id_Utilizador = $id_user ";
@@ -710,11 +792,39 @@
           $StrTimeAgo = "";
           $StrTimeAgo = timeago($data); //Executa a função
 
+          echo '<div class="bott_post">';
+
+          echo '<div class="data">';
           echo $StrTimeAgo;
           echo '</div>';
 
+          ///////////////////////////////////////////////Sistemas de Likes
+          $res = "SELECT * FROM likes WHERE id_user = ".$_SESSION['Id_Utilizador']." AND id_post = ".$id_post."";
+
+          // Faz pergunta sobre a tabela
+          $existe2 = mysqli_query($ligaBD,$res);
+
+          $dados2 = mysqli_fetch_array($existe2);
+
+          if(mysqli_num_rows($existe2)== 1){
+            //Se o utilizador já tiver posto likes
+            echo '<div id="'.$id_post.'" class="like_button_active btn_like">';
+            echo '<img width="50px;" src="img/like.png" id="like_button">';
+            echo '<div class="numero_likes">'.$likes.'</div>';
+            echo '</div>';
+          }else{
+            //Se o utilizador não tiver like no post
+            echo '<div id="'.$id_post.'" class="like_button btn_like">';
+            echo '<input type="image" width="50px;" src="img/like.png" id="like_button">';
+            echo '<div class="numero_likes">'.$likes.'</div>';
+            echo '</div>';
+          }
+          echo'</div>';
+          echo'</div>';
         }
-        echo'</div>';
+
+
+
       }
       ?>
     </main>
@@ -725,6 +835,44 @@
 
     </div>
   </div>
+
+  <script type="text/javascript">
+  $(document).ready(function(){
+    //Quando o user clica no likes
+    $('.btn_like').click(function(){
+        var id_post = $(this).attr('id');
+        var like = 1;
+      if($('#' + id_post).hasClass('like_button')){
+
+        console.log("dar like");
+        like = 1;
+      }else{
+        console.log("tirar like");
+        like = 0;
+      }
+        $.post("like.php",
+        {
+        'liked': like,
+        'id_post': id_post
+      },
+      function(data,status)
+      {
+        data = JSON.parse(data);
+        if(data.liked == 1){
+          $('#' + id_post).removeClass('like_button');
+          $('#' + id_post).addClass('like_button_active');
+        }else{
+          $('#' + id_post).removeClass('like_button_active');
+          $('#' + id_post).addClass('like_button');
+        }
+        $('#' + id_post + ' .numero_likes').html(data.num_likes);
+
+      });
+    });
+
+    })
+
+  </script>
 
   <script src="js/script.js"></script>
   <script src="js/Perfil.js"></script>
