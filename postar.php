@@ -3,10 +3,10 @@
 
 <html>
 <head>
-<?php
-include 'head.php';
-?>
-<link rel="stylesheet" href="css/postar.css"/>
+  <?php
+  include 'head.php';
+  ?>
+  <link rel="stylesheet" href="css/postar.css"/>
 </head>
 
 <body onload="active()">
@@ -47,7 +47,7 @@ include 'head.php';
     <main>
       <?php
       include ('left_mob.php');
-    ?>
+      ?>
 
       <div class="backg"></div>
 
@@ -79,11 +79,11 @@ include 'head.php';
           $valor = rand();
           $newname = $temp[0].$valor.'.'.$temp[1];
 
-              rename("css/$imagem", "img/posts/$newname"); //rename and move de file to de img file and give him a "unique" name
+          rename("css/$imagem", "img/posts/$newname"); //rename and move de file to de img file and give him a "unique" name
 
-              $sql = "INSERT INTO post (Id_Utilizador, Titulo, Descricao, Imagem, Dia, Estado ) VALUES ('$ID','$titulo','$descricao','$newname',NOW(),1)";
+          $sql = "INSERT INTO post (Id_Utilizador, Titulo, Descricao, Imagem, Dia, Estado ) VALUES ('$ID','$titulo','$descricao','$newname',NOW(),1)";
 
-              mysqli_query($ligaBD, $sql);
+          mysqli_query($ligaBD, $sql);
 
           header("Location: main.php");
         }else{
@@ -117,10 +117,10 @@ include 'head.php';
       <?php include ('right.php'); ?>
 
     </div>
-    </div>
-    <script src="js/script.js"></script>
-    <script src="js/Postar.js"></script>
-    <script src="js/search_bar.js"></script>
-  </body>
+  </div>
+  <script src="js/script.js"></script>
+  <script src="js/Postar.js"></script>
+  <script src="js/search_bar.js"></script>
+</body>
 
-  </html>
+</html>

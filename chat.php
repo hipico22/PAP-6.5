@@ -47,7 +47,7 @@
     <main>
       <?php
       include ('left_mob.php');
-    ?>
+      ?>
       <div class="backg"></div>
 
       <div id="content">
@@ -55,26 +55,24 @@
         <script>
 
         //////////////////////////////////////
-        //parte para dar refresh na caixa
-        function scroll(){
+        function scroll(){ //Função para dar scroll no chat
           $("#message-box").scrollTop($("#message-box")[0].scrollHeight);
+          //Dá scroll no elemento com o ID "message-box"
         }
-
-        //setInterval(scroll, 1500);
-
+        //Parte para dar refresh na caixa
         setInterval(refreshMessages, 400);
-        function refreshMessages() {
+        function refreshMessages() { 
 
           $.ajax({
-            url: 'caixa_mensagem.php',
-            type: 'GET',
-            dataType: 'html',
+            url: 'caixa_mensagem.php', //Chama caixa_mensagem.php
+            type: 'GET',  //Tipo de Envio de dados
+            dataType: 'html', //Tipo de dados
             success: function(data) {
-              $('#box').html(data); // data came back ok, so display it
+              $('#box').html(data); // Mostra os dados
 
             },
             error: function() {
-              $('#box').prepend('Error retrieving new messages..');
+              $('#box').prepend('Erro a carregar mensagem'); //Erro a carregar os dados
             }
           });
         }
@@ -86,7 +84,7 @@
           ?>
         </div>
         <form id="fupForm" name="form1" method="post">
-          <input type="text" class="text-box" id="msg" name="msg" onkeyup="scroll()" placeholder="Mensagem">
+          <input type="text" class="text-box" id="msg" name="msg" onkeyup="scroll();" placeholder="Mensagem"> 
           <input type="button" name="save" value="Enviar" class="btnsub2" id="butsave">
         </div>
       </form>
@@ -96,20 +94,20 @@
       ////////////////////////////////////////////////////
       //Parte do Insert
 
-      $(document).ready(function() {
+      $(document).ready(function() { //Quando a página carrega
         var div = document.getElementById('message-box');
-        div.scrollTop = div.scrollHeight - div.clientHeight; //para dar scroll down
+        div.scrollTop = div.scrollHeight - div.clientHeight; //Para dar scroll down
         $('#butsave').on('click', function() {
           $("#butsave").attr("disabled", "disabled");
           scroll();
-          var msg = $('#msg').val(); //recebe o valor da mensagem
+          var msg = $('#msg').val(); //Recebe o valor da mensagem
           //window.alert(msg);
           if(msg!=""){
             $.ajax({
-              url: "enviar_mensagem.php",
-              type: "POST",
+              url: "enviar_mensagem.php", //Chama o enviar_mensagem que vai tratar da mensagem
+              type: "POST", //Tipo de envio
               data: {
-                msg: msg
+                msg: msg  //A mensagem
               },
               cache: false,
               success: function(dataResult){
@@ -118,10 +116,7 @@
                   $("#butsave").removeAttr("disabled");
                   $('#fupForm').find('input:text').val('');
                   $("#success").show();
-                  $('#success').html('Data added successfully !');
-
-                  //var chat = $("#message-box");
-                  //chat.scrollTop($chat.height());
+                  $('#success').html('Dados adicionados com sucesso!');
                 }
                 else if(dataResult.statusCode==201){
                   alert("Erro!");

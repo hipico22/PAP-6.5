@@ -1,9 +1,11 @@
 
 <?php
-include('conexao.php');
-$sql = "SELECT * From mensagem Order By momento ASC";
+include('conexao.php'); //Ligação com a base de dados
+$sql = "SELECT * From mensagem Order By momento ASC"; 
+//Query que faz o Select de todas as mensagen da mais recente para a mais antiga
 
-$resultado = mysqli_query($ligaBD,$sql);
+$resultado = mysqli_query($ligaBD,$sql); //Executa a Query
+
 if (!$resultado){
   echo "<br> Erro: Acesso negado da consulta da tabela";
 }
@@ -11,34 +13,21 @@ if (!$resultado){
 $num_linhas = mysqli_num_rows($resultado);
 // Verifica se existem registos
 ?>
-<div id="box">
+<div id="box"> <!--Caixa do chat que vai estar constantemente a atualizar-->
   <?php
   if ($num_linhas == 0){
     echo "Não existem Mensagens para visualizar<br>";
   }
-  // Faz pergunta sobre a tabela
-  $existe = mysqli_query($ligaBD,$sql);
-  //Nยบ de registos que resultam do SQL
-  $num_registo = mysqli_num_rows($existe);
-  if ($num_registo == 1){ // se existe user
-    $registos = mysqli_fetch_array($existe);
-    //$perfil = $registos['ID'];
-  }
 
-
-
-  ?>
-
-  <?php
   for ($i=0;$i<$num_linhas;$i++){
 
     $dados = mysqli_fetch_array($resultado);
 
     $id_user = $dados['sender_userid'];
 
-    $sql2 = "SELECT * From utilizador Where Id_Utilizador = $id_user";
+    $sql2 = "SELECT * From utilizador Where Id_Utilizador = $id_user"; //Select para receber os dados do utilizador
 
-    $resultado2 = mysqli_query($ligaBD,$sql2);
+    $resultado2 = mysqli_query($ligaBD,$sql2); 
     if (!$resultado2){
       echo "<br> Erro: Acesso negado da consulta da tabela";
     }
@@ -47,11 +36,8 @@ $num_linhas = mysqli_num_rows($resultado);
     ?>
 
     <div class="msg_chat">
-      <span class="author"><?= $dados2['User'] ?>:</span>
-      <span class="messsage-text"><?= $dados['msg'] ?></span>
-    </div>
-
-    <?php
-  }
-  ?>
+      <span class="author"><?= $dados2['User'] ?>:</span> <!-- Autor da mensagem -->
+      <span class="messsage-text"><?= $dados['msg'] ?></span> <!-- Mensagem -->
+    </div>   
+    <?php } ?> 
 </div>

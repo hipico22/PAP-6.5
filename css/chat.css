@@ -2,10 +2,7 @@
     box-sizing:border-box;
 }
 #content {
-    width:800px;
-    height: 550px;
     max-width:100%;
-    margin:30px auto;
     background-color:#fafafa;
     padding:20px;
     border-radius: 25px;
@@ -13,7 +10,7 @@
 }
 #message-box {
     min-height:400px;
-    height: 400px;
+    height: 600px;
     overflow:auto;
     border: solid green 3px;
     border-radius: 25px;
@@ -23,11 +20,11 @@
     width: 0.25rem;
     height: 80%;
   }
-  
+
   #message-box::-webkit-scrollbar-track {
     background: #1f241e;
   }
-  
+
   #message-box::-webkit-scrollbar-thumb {
     background: #49b85c;
     border-radius: 10px;
@@ -60,4 +57,14 @@ cursor: pointer;
 
 .btnsub2:hover{
 background-color: rgb(3, 161, 3);
+}
+
+@media (max-width: 700px)
+{
+  #content{
+    height: 600px;
+  }
+  #message-box{
+    height: 400px;
+  }
 }

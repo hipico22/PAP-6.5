@@ -11,15 +11,15 @@ if(!isset($_GET['pagina'])){
   <?php
   include 'head.php';
   ?>
-<link rel="stylesheet" href="css/paginacao.css"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <link rel="stylesheet" href="css/paginacao.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 </head>
 
 <body onload="active()">
 
 
-<?php //Função para determinar à quanto tempo foi publicado o post
+  <?php //Função para determinar à quanto tempo foi publicado o post
   function timeago($date)
   {
     $timestamp = strtotime($date);
@@ -39,7 +39,7 @@ if(!isset($_GET['pagina'])){
       return $diff . " " . $strTime[$i] . "(s) atrás ";
     }
   }
-?>
+  ?>
 
 
   <img class="backg" src="img/back.jpg">
@@ -212,8 +212,8 @@ if(!isset($_GET['pagina'])){
     $(document).ready(function(){
       //Quando o user clica no likes
       $('.btn_like').click(function(){
-          var id_post = $(this).attr('id');
-          var like = 1;
+        var id_post = $(this).attr('id');
+        var like = 1;
         if($('#' + id_post).hasClass('like_button')){
 
           console.log("dar like");
@@ -222,8 +222,8 @@ if(!isset($_GET['pagina'])){
           console.log("tirar like");
           like = 0;
         }
-          $.post("like.php",
-          {
+        $.post("like.php",
+        {
           'liked': like,
           'id_post': id_post
         },
@@ -242,7 +242,7 @@ if(!isset($_GET['pagina'])){
         });
       });
 
-      })
+    })
 
     </script>
 

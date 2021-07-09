@@ -2,17 +2,17 @@
 include 'conexao.php';
 session_start();
 //Sistema de Likes
-if(isset($_POST['liked'])){
+if(isset($_POST['liked'])){ //Quando for enviado via post o valor de liked
 
-  $liked = $_POST['liked'];
+  $liked = $_POST['liked'];  //Recebe o valor do post
 
   $add = null;
 
-  if($liked == 1)
+  if($liked == 1) 
   {
-    $add = 1;
+    $add = 1; //+1 like
   }else{
-    $add = -1;
+    $add = -1; //-1 like
   }
 
   $id_post = $_POST['id_post'];
@@ -39,7 +39,7 @@ if(isset($_POST['liked'])){
 
   $existe5 = mysqli_query($ligaBD,$result2);
 
-  $resp = ['liked' => $_POST['liked'], 'num_likes' => $n + $add];
+  $resp = ['liked' => $_POST['liked'], 'num_likes' => $n + $add]; //Cria um array para verigicar os valores
 
   echo json_encode($resp); //Converte o array para json
 
