@@ -12,6 +12,16 @@ include ('valida.php');
 
 <body id="page-top">
 
+	<?php
+	if(isset($_GET['f'])){
+		if($_GET['f']==1)
+		{
+			header('LOCATION:plantas_mostrar.php?#');
+		}
+	}
+
+	?>
+
 	<!-- Page Wrapper -->
 	<div id="wrapper">
 
@@ -70,15 +80,14 @@ include ('valida.php');
 							$Nome_LT = $_POST['nome_lt'];
 							$Descricao = $_POST['descricao'];
 							$Cor = $_POST['cor'];
-							$Imagem = $_POST['imagem'];
+							$Imagem = basename($imagem);
 							$Tipo = $_POST['tipo'];
 							$Estado = $_POST['estado'];
 
 
 
 							$sql = "SELECT Nome_pt FROM plantas WHERE Nome_pt = '$Nome'";	//Verifica se já existe um registo com o mesmo nome
-							$sql;
-							die();
+
 							$ligaBD->next_result();
 							$resultado = mysqli_query($ligaBD,$sql);
 							//guarda o nº de registos devolvidos
@@ -104,10 +113,12 @@ include ('valida.php');
 							}
 
 						}
+
+
 						?>
 
 
-						<form name="form" method="POST" action="plantas_inserir.php?#" enctype="multipart/form-data">
+						<form name="form" method="POST" action="plantas_inserir.php?f=1" enctype="multipart/form-data">
 							<div class="form-group">
 								<div class="form-row">
 									<div class="col-md-12">

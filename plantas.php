@@ -71,7 +71,7 @@
           include ("conexao.php");
 
           //ação sobre a tabela
-          $sql = "SELECT Id_planta as ID, Nome_pt as Nome, Nome_lt as Nome_LT, Descricao, Cor_predominante as Cor, Imagem, Tipo, Estado FROM plantas";
+          $sql = "SELECT Id_planta as ID, Nome_pt as Nome, Nome_lt as Nome_LT, Descricao, Cor_predominante as Cor, Imagem, Tipo, Estado FROM plantas WHERE Estado = 1";
           //echo $sql;
           $resultado = mysqli_query($ligaBD,$sql);
           if (!$resultado){

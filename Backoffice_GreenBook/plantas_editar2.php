@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <?php
 	include ('valida.php');
-?>	
-<html lang="en">
+?>
+<html lang="pt-pt">
 
 <head>
 <?php
@@ -14,7 +14,7 @@ include ('head.php');
 
     <!-- Page Wrapper -->
     <div id="wrapper">
-    
+
     <?php
 include ('nav.php'); //NAV esquerdo
 ?>
@@ -47,33 +47,33 @@ include ('nav.php'); //NAV esquerdo
 						<?php
 							//ligar a base de dados
 							include ("ligacaobd.php");
-							// seleciona registos com email ou user igual aos inseridos no formulário		
+							// seleciona registos com email ou user igual aos inseridos no formulário
 							$id= $_GET['Id'];
-							$sql="SELECT * FROM plantas 
+							$sql="SELECT * FROM plantas
 									WHERE Id_planta = '$id'";
-							
-							$ligaBD->next_result();		
+
+							$ligaBD->next_result();
 							$resultado = mysqli_query($ligaBD,$sql);
 							if (!$resultado){
 								echo "<br> Erro: Acesso negado da consulta da tabela";
 								exit;
-							}	
-							
+							}
+
 							//Nº de registos devolvidos na ação sobre a tabela
 							$num_linhas = mysqli_num_rows($resultado);
-							
+
 							// Verifica se existem registos
 							if ($num_linhas == 0){
 								echo "Não existem registos para listar<br>";
-								exit;		
+								exit;
 							}
-							
+
 							$dados = mysqli_fetch_array($resultado);
-							
+
 								if (!$dados){
 									echo "<br> Erro: Leitura dos registos devolvidos pela ação sobre a BD";
 									exit;
-								}	
+								}
 								$ligaBD->next_result();
 								$Nome = $dados['Nome_pt'];
 								$Nome_lt = $dados['Nome_lt'];
@@ -81,10 +81,10 @@ include ('nav.php'); //NAV esquerdo
                                 $Cor = $dados['Cor_predominante'];
 								$Imagem = $dados['Imagem'];
 								$Tipo = $dados['Tipo'];
-								$Estado = $dados['Estado'];							
-								
-						?>			
-                        	
+								$Estado = $dados['Estado'];
+
+						?>
+
 						<form name="form" method="POST" action="plantas_editado.php" onsubmit="return validateForm()" enctype="multipart/form-data">
 							<div class="form-group">
 									<div class="form-row">
@@ -123,9 +123,9 @@ include ('nav.php'); //NAV esquerdo
 											<div class="form-label-group" required="required">
 												<?php
 												$queryTipo = "Select * From tipo_planta";
-												$result = mysqli_query($ligaBD,$queryTipo);					
+												$result = mysqli_query($ligaBD,$queryTipo);
 												?>
-												<select name="tipo"> 
+												<select name="tipo">
 													<?php
                                                     echo $dados['tipo_planta'];
 														while($row = mysqli_fetch_array($result)){
@@ -135,7 +135,7 @@ include ('nav.php'); //NAV esquerdo
 																echo '<option value="'.$row['Id_tipo_planta'].'">'.$row['tipo_planta'].'</option>';
 															}
 														}
-													?>											
+													?>
 												</select>
 											</div>
 										</div>
@@ -144,9 +144,9 @@ include ('nav.php'); //NAV esquerdo
 											<div class="form-label-group" required="required">
 												<?php
 												$queryEstado = "Select * From estado";
-												$result = mysqli_query($ligaBD,$queryEstado);					
+												$result = mysqli_query($ligaBD,$queryEstado);
 												?>
-												<select name="estado"> 
+												<select name="estado">
 													<?php
                                                     echo $dados['Nome_Estado'];
 														while($row = mysqli_fetch_array($result)){
@@ -156,7 +156,7 @@ include ('nav.php'); //NAV esquerdo
 																echo '<option value="'.$row['Id_Estado'].'">'.$row['Nome_Estado'].'</option>';
 															}
 														}
-													?>											
+													?>
 												</select>
 											</div>
 										</div>
@@ -170,7 +170,7 @@ include ('nav.php'); //NAV esquerdo
 									<td>
 										<div>
 											<input align="right" type="reset" class="btn btn-secondary" value="Repor tudo" ></input>
-											
+
 										</div>
 									</td>
 									<td>
@@ -179,10 +179,10 @@ include ('nav.php'); //NAV esquerdo
 												<input align="right" type="button" class="btn btn-secondary" value="Voltar"></input>
 											</a>
 										</div>
-									</td>       
+									</td>
 									</tr>
 								</table>
-							</div>		
+							</div>
 						</form>
 					</div>
 				</div>

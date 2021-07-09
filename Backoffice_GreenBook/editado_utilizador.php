@@ -63,8 +63,6 @@ include ('nav.php'); //NAV esquerdo
 			$sql = "UPDATE utilizador SET Nome = '".$Nome."', User = '".$User."', Email = '".$Email."', Idade = '".$Idade."' Imagem = '".$Imagem."' Pais = '".$Pais."' Criacao = '".$Cricao."' Estado='".$Estado."'
                         WHERE  Id_Utilizador =  '".$ID."';";
 
-                 echo $sql;
-                 die();
 				$altera = mysqli_query($ligaBD,$sql);
                 echo "Alteração efetuada com sucesso";
                 echo $ID;

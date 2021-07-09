@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <?php
 	include ('valida.php');
-?>	
+?>
 <html lang="pt-pt">
 
 <head>
@@ -14,7 +14,7 @@ include ('head.php');
 
     <!-- Page Wrapper -->
     <div id="wrapper">
-    
+
     <?php
 include ('nav.php'); //NAV esquerdo
 ?>
@@ -45,9 +45,9 @@ include ('nav.php'); //NAV esquerdo
             Eliminar Plantas</div>
         <div class="card-body">
             <div class="table-responsive">
-                
+
                     <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
-                        <thead> 
+                        <thead>
                             <tr>
                                 <th>Opção</th>
                                 <th>Id</th>
@@ -57,33 +57,33 @@ include ('nav.php'); //NAV esquerdo
                                 <th>Cor</th>
                                 <th>Imagem</th>
                                 <th>Tipo</th>
-                                <th>Estado</th> 
+                                <th>Estado</th>
                             </tr>
                         </thead>
                         <?php
-                            include("ligacaobd.php");	
+                            include("ligacaobd.php");
                             //ação sobre a tabela
                             $sql = "SELECT * FROM `plantas` where Estado = 1";
-                            
+
                             $resultado = mysqli_query($ligaBD,$sql);
 
                             if (!$resultado){
                                 echo "<br> Erro: Acesso negado da consulta da tabela";
                                 echo "<br";
-                            }	
+                            }
                             //Nº de registos devolvidos na ação sobre a tabela
                             $num_linhas = mysqli_num_rows($resultado);
                             // Verifica se existem registos
                             if ($num_linhas == 0){
                                 //echo "Não existem registos para visualizar<br>";
-                                //echo "<br";	
+                                //echo "<br";
                             }
-                    
+
                             // Faz pergunta sobre a tabela
                             $existe = mysqli_query($ligaBD,$sql);
-                            
+
                             //Nยบ de registos que resultam do SQL
-                            $num_registo = mysqli_num_rows($existe);	
+                            $num_registo = mysqli_num_rows($existe);
                             if ($num_registo == 1){ // se existe user
                                 $registos = mysqli_fetch_array($existe);
                                 //$perfil = $registos['ID'];
@@ -91,12 +91,12 @@ include ('nav.php'); //NAV esquerdo
 
                             //Escrita dos registos devolvidos pela ação sobre a tabela
                             for ($i=0;$i<$num_linhas;$i++){
-                                $dados = mysqli_fetch_array($resultado);		//leitura de um registo devolvido	
-                                
+                                $dados = mysqli_fetch_array($resultado);		//leitura de um registo devolvido
+
                                 if (!$dados){
                                     echo "<br> Erro: Leitura dos registos devolvidos pela ação sobre a BD";
-                                    
-                                }	
+
+                                }
                                 echo '<tr>';
                                 echo '<td><input type="checkbox" name="check_edit" id="check_edit" value="'.$dados["Id_planta"].'"></td>';
                                 echo '<td>'.$dados['Id_planta'].'</td>';
@@ -104,16 +104,19 @@ include ('nav.php'); //NAV esquerdo
                                 echo '<td>'.$dados['Nome_lt'].'</td>';
                                 echo '<td>'.$dados['Descricao'].'</td>';
                                 echo '<td>'.$dados['Cor_predominante'].'</td>';
-                                echo '<td>'.$dados['Imagem'].'</td>';
+																?>
+
+																<td><img src="../img/plantas/<?php echo $dados['Imagem'] ?>" width="60px" height="70px"></td>
+																<?php
                                 switch($dados['Tipo']){
                                     case 1:
                                         echo '<td>'."Árvore".'</td>';
                                     break;
-                                    
+
                                     case 2:
                                         echo '<td>'."Arbusto".'</td>';
                                     break;
-            
+
                                     case 3:
                                         echo '<td>'."Não Definido".'</td>';
                                     break;
@@ -124,16 +127,16 @@ include ('nav.php'); //NAV esquerdo
                                     echo '<td>'."Desativado".'</td>';
                                 }
                                 //echo "<td><a href='plantas_eliminar2.php?Id=".$dados['id']."'>Eliminar</a></td>";
-                                
+
                                 echo '</tr>';
-                            }	
-                            ?>	
-                        
+                            }
+                            ?>
+
           <!-- DataTables Example -->
                     </table>
                 <button type="button" align="right" id="btn_eliminar" class="btn btn-secondary"  name="btn_eliminar" >Eliminar</button>
-            </div> 
-        </div>	
+            </div>
+        </div>
     </div>
 </div>
                 <!-- /.container-fluid -->
@@ -217,7 +220,7 @@ include ('nav.php'); //NAV esquerdo
 						},
 						url: "plantas_eliminar2.php",
 							success: function(msg) {
-							alert("Eliminação efetuado com sucesso!");	
+							alert("Eliminação efetuado com sucesso!");
 							window.location.href = 'plantas_eliminar1.php';
 						}
 					});

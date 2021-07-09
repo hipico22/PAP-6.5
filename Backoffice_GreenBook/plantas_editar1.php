@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <?php
 	include ('valida.php');
-?>	
+?>
 <html lang="pt-pt">
 
 <head>
@@ -44,7 +44,7 @@ include ('nav.php'); //NAV esquerdo
 <div class="container-fluid">
           <div class="card mb-3">
     <div class="card-header">
-     
+
      Tabela Plantas</div>
     <div class="card-body">
       <div class="table-responsive">
@@ -63,29 +63,29 @@ include ('nav.php'); //NAV esquerdo
             </tr>
           </thead>
             <?php
-                include("ligacaobd.php");	
+                include("ligacaobd.php");
                 //ação sobre a tabela
                 $sql = "SELECT Id_planta as ID, Nome_pt as Nome, Nome_lt as Nome_LT, Descricao, Cor_predominante as Cor, Imagem, Tipo, Estado FROM plantas";
-                
+
                 $resultado = mysqli_query($ligaBD,$sql);
 
                 if (!$resultado){
                     echo "<br> Erro: Acesso negado da consulta da tabela";
-                    
-                }	
+
+                }
                 //Nº de registos devolvidos na ação sobre a tabela
                 $num_linhas = mysqli_num_rows($resultado);
                 // Verifica se existem registos
                 if ($num_linhas == 0){
-                    //echo "Não existem registos para visualizar<br>";	
-                    //echo "<br>";								
+                    //echo "Não existem registos para visualizar<br>";
+                    //echo "<br>";
                 }
-        
+
                 // Faz pergunta sobre a tabela
                 $existe = mysqli_query($ligaBD,$sql);
-                
+
                 //Nยบ de registos que resultam do SQL
-                $num_registo = mysqli_num_rows($existe);	
+                $num_registo = mysqli_num_rows($existe);
                 if ($num_registo == 1){ // se existe user
                     $registos = mysqli_fetch_array($existe);
                     //$perfil = $registos['ID'];
@@ -93,24 +93,27 @@ include ('nav.php'); //NAV esquerdo
 
                 //Escrita dos registos devolvidos pela ação sobre a tabela
                 for ($i=0;$i<$num_linhas;$i++){
-                    $dados = mysqli_fetch_array($resultado);		//leitura de um registo devolvido	
-                    
+                    $dados = mysqli_fetch_array($resultado);		//leitura de um registo devolvido
+
                     if (!$dados){
                         echo "<br> Erro: Leitura dos registos devolvidos pela ação sobre a BD";
-                        
-                    }	
+
+                    }
                     echo '<tr>';
 					echo '<td>'.$dados['ID'].'</td>';
                     echo '<td>'.$dados['Nome'].'</td>';
                     echo '<td>'.$dados['Nome_LT'].'</td>';
                     echo '<td>'.$dados['Descricao'].'</td>';
                     echo '<td>'.$dados['Cor'].'</td>';
-                    echo '<td>'.$dados['Imagem'].'</td>';
+										?>
+
+										<td><img src="../img/plantas/<?php echo $dados['Imagem'] ?>" width="60px" height="70px"></td>
+										<?php
                     switch($dados['Tipo']){
                         case 1:
                             echo '<td>'."Árvore".'</td>';
                         break;
-                        
+
                         case 2:
                             echo '<td>'."Arbusto".'</td>';
                         break;
@@ -124,11 +127,11 @@ include ('nav.php'); //NAV esquerdo
                     }else{
                         echo '<td>'."Desativado".'</td>';
                     }
-					
+
                     echo "<td><a href='plantas_editar2.php?Id=".$dados['ID']."'>Editar</a></td>";
                     echo '</tr>';
-                }	
-                
+                }
+
             ?>
   <!-- DataTables Example -->
         </table>
