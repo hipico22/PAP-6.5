@@ -145,6 +145,7 @@
             ///////////////////////////////////////////////////////////////
             //Zona das Publicações do User Selecionado
 
+            echo'<div class="row">';
 
             $sql4 = "SELECT * FROM post where Estado = 1 And Id_Utilizador = '".$id_sec."' ORDER BY Dia DESC";
 
@@ -167,7 +168,7 @@
               //$perfil = $registos['ID'];
             }
 
-            echo'<div class="row">';
+
 
             echo'<div id="myOverlay" class="overlay">
             <span class="closebtn" onclick="closeSearch()" title="Close Overlay">x</span>
