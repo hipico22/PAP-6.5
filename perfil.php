@@ -264,10 +264,11 @@
                 echo '<div class="numero_likes">'.$likes.'</div>';
                 echo '</div>';
               }
+              echo'</div>';
+              echo'</div>';
             }
-            
-            echo'</div>';
-            echo'</div>';
+
+
 
 
           }//if do Nregistos
