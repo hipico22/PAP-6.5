@@ -110,6 +110,9 @@ include ('nav.php'); //NAV esquerdo
 																<td><img src="../img/utilizadores/<?php echo $dados['Imagem'] ?>" width="60px" height="70px"></td>
 																<?php
 
+																echo '<td>'.$dados['Pais'].'</td>';
+																echo '<td>'.$dados['Criacao'].'</td>';
+
                                 if($dados['Estado']==1){
                                     echo '<td>'."Ativo".'</td>';
                                 }else{
