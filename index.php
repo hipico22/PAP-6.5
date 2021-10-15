@@ -33,7 +33,6 @@
   }
   ?>
 
-
   <div class="form_inicio">
     <form action="autentica_login.php" method="POST">
 
